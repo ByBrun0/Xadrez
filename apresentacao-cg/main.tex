@@ -1,0 +1,259 @@
+\documentclass[11pt,aspectratio=43]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[brazil]{babel}
+\usepackage{booktabs,tabularx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% Dados que mudam a cada apresentação. Os nomes curtos entram no rodapé.
+\title{Uma mesa, dois jogos e oito mundos}
+\subtitle{Xadrez e damas em um ambiente 3D interativo}
+\author[Projeto de Computação Gráfica]{Equipe do projeto}
+\institute[Computação Gráfica]{Computação Gráfica}
+\date{Dezembro de 2026}
+\newcommand{\ArquivoLogo}{figuras/logo.png}
+
+% Identidade visual
+\definecolor{AzulTema}{HTML}{2D5AAA}
+\definecolor{AzulSuave}{HTML}{DCE4F5}
+\definecolor{AzulMenuInativo}{HTML}{ABBDDD}
+\definecolor{RodapeEsquerda}{HTML}{4F5E83}
+\definecolor{RodapeCentro}{HTML}{374873}
+\definecolor{RodapeDireita}{HTML}{14285A}
+\definecolor{LaranjaGrafico}{HTML}{D97726}
+
+\setbeamersize{text margin left=1cm,text margin right=1cm}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{structure}{fg=AzulTema}
+\setbeamercolor{frametitle}{fg=AzulTema,bg=white}
+\setbeamerfont{frametitle}{family=\rmfamily,size=\Large}
+\setbeamertemplate{itemize item}[triangle]
+\setbeamertemplate{itemize subitem}[triangle]
+\setbeamertemplate{enumerate item}[default]
+\setbeamercolor{destaque}{fg=black,bg=AzulSuave}
+
+% Menu em duas linhas com links para as seções e subseções.
+\setbeamercolor{menu}{fg=white,bg=AzulTema}
+\setbeamerfont{menu}{size=\tiny}
+\setbeamercolor{section in head/foot}{fg=white,bg=AzulTema}
+\setbeamercolor{subsection in head/foot}{fg=white,bg=AzulTema}
+\setbeamertemplate{section in head/foot}{\insertsectionhead}
+\setbeamertemplate{section in head/foot shaded}{%
+  \textcolor{AzulMenuInativo}{\insertsectionhead}}
+\setbeamertemplate{subsection in head/foot}{\insertsubsectionhead}
+\setbeamertemplate{subsection in head/foot shaded}{%
+  \textcolor{AzulMenuInativo}{\insertsubsectionhead}}
+\newif\ifmodeloreferencias
+\setbeamertemplate{headline}{%
+  \vbox{\offinterlineskip
+    \hbox{%
+      \begin{beamercolorbox}[wd=\paperwidth,ht=2.25ex,dp=.95ex]{menu}
+        \usebeamerfont{menu}%
+        \ifmodeloreferencias
+          \hspace*{3mm}\insertsectionhead
+        \else
+          \insertsectionnavigationhorizontal{\paperwidth}{\hskip1mm}{\hskip1mm}%
+        \fi
+      \end{beamercolorbox}%
+    }%
+    \hbox{%
+      \begin{beamercolorbox}[wd=\paperwidth,ht=2.25ex,dp=.95ex]{menu}
+        \usebeamerfont{menu}%
+        \ifmodeloreferencias\else
+          \insertsubsectionnavigationhorizontal{\paperwidth}{\hskip1mm}{\hskip1mm}%
+        \fi
+      \end{beamercolorbox}%
+    }%
+  }%
+}
+
+% Rodapé com instituição, autoria e contador. O apêndice tem contador próprio.
+\setbeamercolor{rodape instituicao}{fg=white,bg=RodapeEsquerda}
+\setbeamercolor{rodape autoria}{fg=white,bg=RodapeCentro}
+\setbeamercolor{rodape numero}{fg=white,bg=RodapeDireita}
+\setbeamertemplate{page number in head/foot}[appendixframenumber]
+\setbeamertemplate{footline}{%
+  \leavevmode
+  \hbox{%
+    \begin{beamercolorbox}[wd=.22\paperwidth,ht=2.25ex,dp=.95ex,leftskip=1.1mm]{rodape instituicao}
+      \bfseries\insertshortinstitute
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.56\paperwidth,ht=2.25ex,dp=.95ex,center]{rodape autoria}
+      \bfseries\insertshortauthor
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.22\paperwidth,ht=2.25ex,dp=.95ex,rightskip=1.1mm plus 1fil]{rodape numero}
+      \hfill\bfseries\usebeamertemplate{page number in head/foot}%
+    \end{beamercolorbox}%
+  }%
+}
+
+% Logotipo substituível. Sem arquivo, o espaço aparece como marcador.
+\newcommand{\ExibirLogo}[2]{%
+  \IfFileExists{\ArquivoLogo}{%
+    \includegraphics[width=#1,height=#2,keepaspectratio]{\ArquivoLogo}%
+  }{%
+    \begingroup
+    \setlength{\fboxsep}{0pt}%
+    \textcolor{AzulTema}{\fbox{%
+      \parbox[c][#2][c]{\dimexpr#1-2\fboxrule\relax}{%
+        \centering\scriptsize\bfseries CG}}}%
+    \endgroup
+  }%
+}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \vspace*{2.7mm}%
+  \hbox to \textwidth{%
+    \begin{minipage}[c]{.77\textwidth}
+      \raggedright\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}%
+      \insertframetitle\par
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{.21\textwidth}
+      \raggedleft\ExibirLogo{.96\linewidth}{6.2mm}%
+    \end{minipage}%
+  }%
+  \vspace*{1.3mm}%
+}
+
+% Componentes reutilizáveis
+% \Destaque{rótulo opcional}{mensagem}. Passe {} para omitir o rótulo.
+\newenvironment{FaixaAzul}{%
+  \par\addvspace{2mm}%
+  \begin{beamercolorbox}[wd=\linewidth,sep=1.7mm]{destaque}%
+    \raggedright
+}{%
+  \end{beamercolorbox}%
+  \par
+}
+\newcommand{\Destaque}[2]{%
+  \begin{FaixaAzul}
+    \ifblank{#1}{}{\textbf{#1}\enspace}#2%
+  \end{FaixaAzul}%
+}
+
+% \FiguraModelo{arquivo}{altura máxima}{descrição do marcador}{legenda}.
+% Se o arquivo não estiver disponível, aparece um quadro editável.
+\newcommand{\FiguraModelo}[4]{%
+  \par\begingroup\centering
+  \IfFileExists{#1}{%
+    \includegraphics[width=\linewidth,height=#2,keepaspectratio]{#1}%
+  }{%
+    \setlength{\fboxsep}{0pt}%
+    \textcolor{AzulTema}{\fbox{%
+      \parbox[c][#2][c]{\dimexpr\linewidth-2\fboxrule\relax}{%
+        \centering\small #3}}}%
+  }%
+  \par
+  \ifblank{#4}{}{\smallskip{\footnotesize #4\par}}%
+  \endgroup
+}
+
+\tikzset{
+  caixa azul/.style={
+    draw=AzulTema,fill=AzulSuave,rounded corners=1.2pt,
+    line width=.45pt,align=center,font=\small,inner sep=2.2pt
+  },
+  etapa/.style={caixa azul,text width=18mm,minimum height=14mm},
+  indicador/.style={caixa azul,text width=27mm,minimum height=13mm},
+  seta de fluxo/.style={draw=AzulTema,-{Stealth[length=1.6mm]},line width=.65pt}
+}
+\newcommand{\ValorIndicador}[2]{%
+  {\Large\bfseries\color{AzulTema}#1}\\[-.2ex]{\scriptsize #2}%
+}
+
+\newcommand{\parfoto}[3]{\begin{columns}[c,onlytextwidth]
+\begin{column}{.54\linewidth}\FiguraModelo{figuras/#1.jpg}{33mm}{#2}{#2}\end{column}
+\begin{column}{.42\linewidth}\small #3\end{column}
+\end{columns}\medskip}
+\begin{document}
+
+% Capa centralizada. O logotipo aqui é maior que nos demais slides.
+\begin{frame}[noframenumbering]
+  \centering
+  \ExibirLogo{46mm}{13mm}\par
+  \vspace{4mm}
+  {\rmfamily\large\color{AzulTema}\inserttitle\par}
+  \smallskip
+  {\rmfamily\color{AzulTema}\insertsubtitle\par}
+  \vspace{4mm}
+  \insertauthor\par
+  \vspace{3mm}
+  {\small\insertinstitute\par}
+  \vspace{3mm}
+  \insertdate
+\end{frame}
+
+
+\section{Introdução}
+\subsection{A mesa}
+\begin{frame}{O que acontece com o xadrez quando a mesa vira?}
+\parfoto{virada}{A mesa a meio giro.}{Uma face guarda o xadrez. A outra guarda as damas brasileiras. Ao virar a mesa de volta, o jogador reencontra a posição que deixou.}
+\Destaque{}{Essa virada deu forma ao projeto. Uma transformação geométrica funciona também como comando do jogo.}
+\end{frame}
+\section{Objetivos}
+\subsection{Experiência}
+\begin{frame}{O que queríamos que o jogador pudesse fazer?}
+\parfoto{damas}{A face de damas em jogo.}{\textbf{Jogar nas duas faces.} Manter duas partidas independentes e tornar a troca compreensível pelo movimento da mesa.}
+\small\textbf{Reconhecer cada peça.} Dar às peças silhuetas legíveis mesmo quando a câmera se afasta.\\[2mm]
+\textbf{Explorar oito ambientes.} Variar luz, materiais e movimento ao redor de um tabuleiro que continua jogável.
+\end{frame}
+\section{Metodologia}
+\subsection{Interação}
+\begin{frame}{Do clique à casa selecionada}
+\parfoto{arraste}{Uma peça durante o arraste.}{O mouse informa um pixel. Com as matrizes de vista e projeção, reconstruímos um raio que parte da câmera. O encontro desse raio com a mesa identifica a casa.}
+\Destaque{Aulas 02--05 e 08}{Funções e estruturas de dados ligam entrada e estado. Na tela, as bordas voltam a ser pixels. A reta de Bresenham ilustra essa discretização estudada em aula. No jogo, a GPU rasteriza os triângulos.}
+\end{frame}
+\subsection{Modelagem}
+\begin{frame}{Como um perfil vira uma peça de xadrez?}
+\parfoto{pecas}{Compare as bases circulares e o pescoço do cavalo.}{Desenhamos a lateral da peça com pares de raio e altura. Ao girar esse perfil, obtemos anéis. Triângulos unem anéis vizinhos e fecham a superfície.}
+\Destaque{Aulas 15 e 21--23}{A base nasce de uma superfície de revolução. No cavalo, quatro pontos de controle definem a curva de Bézier que guia o pescoço.}
+\end{frame}
+\subsection{Transformações}
+\begin{frame}{Mover uma peça, ampliar uma árvore, virar a mesa}
+\parfoto{arvores}{Árvores posicionadas ao redor do tabuleiro.}{\textbf{Translação} leva a peça até a casa escolhida. \textbf{Escala} define o porte das árvores. \textbf{Rotação} orienta cada modelo e dá à mesa sua virada.}
+\Destaque{Aulas 09--14 e 20}{A composição $T R S$ aplica escala e rotação localmente antes de posicionar o modelo. Entre as transformações afins estudadas, distinguimos a rotação da reflexão da aula 13: a mesa dá meia-volta no espaço.}
+\end{frame}
+\subsection{Projeção}
+\begin{frame}{A câmera gira, as regras continuam nas mesmas casas}
+\parfoto{xadrez}{As fileiras ao fundo ocupam menos pixels.}{A projeção em perspectiva dá profundidade ao tabuleiro. Ao orbitar uma peça, mudamos o ponto de vista e mantemos suas coordenadas no mundo.}
+\Destaque{Aulas 16--19}{O painel segue outra lógica. Textos são desenhados em textura e compostos em coordenadas de tela. Assim, os controles continuam legíveis enquanto a câmera gira.}
+\end{frame}
+\section{Resultados}
+\subsection{Materiais}
+\begin{frame}{No Salão, a luz muda de uma lanterna para outra}
+\parfoto{barcos}{Lanternas e barcos no Salão das Lanternas.}{A paleta RGB aproxima os tons quentes das lanternas. Cada luz pontual ilumina mais a sua vizinhança e perde intensidade com a distância. O canal alfa suaviza os halos.}
+\Destaque{Aulas 06, 07 e 26}{A cor identifica o material. O brilho ajuda a reconhecer seu acabamento: o reflexo especular é concentrado no bronze polido e discreto na pedra fosca.}
+\end{frame}
+\subsection{Sombras}
+\begin{frame}{Onde a peça encosta no tabuleiro?}
+\parfoto{pecas}{Procure a região escura junto às bases.}{Projetamos a geometria das peças sobre o plano receptor na direção da luz. A mistura alfa escurece a região coberta e deixa visível a cor da casa.}
+\Destaque{Aula 26}{A sombra depende da direção da luz e da posição da peça. O brilho especular responde também à posição de quem observa.}
+\end{frame}
+\subsection{Ambiente}
+\begin{frame}{No Jardim, até as copas respondem ao vento}
+\parfoto{jardim}{Ilhas e vegetação do Jardim dos Ventos.}{Uma deformação de dobra, o \textit{bend}, curva a vegetação. A copa oscila ao longo do tempo, enquanto a árvore permanece plantada no mesmo ponto da ilha.}
+\Destaque{Aulas 20 e 24}{Uma rotação rígida moveria tronco e copa juntos. O modificador permite variar a deformação ao longo da altura.}
+\end{frame}
+\begin{frame}{Por que a fonte e o oceano precisam de modelos diferentes?}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}\FiguraModelo{figuras/fonte.jpg}{28mm}{}{Chafariz da praça.}\small Cada gota nasce com velocidade, sobe, cai sob gravidade e completa sua vida útil.\end{column}
+\begin{column}{.48\textwidth}\FiguraModelo{figuras/onda.jpg}{28mm}{}{Templo das Marés.}\small Somamos ondas para obter altura e normal. O efeito Fresnel torna o céu mais visível no reflexo quando olhamos de lado.\end{column}
+\end{columns}
+\Destaque{Aulas 25 e 27}{O jato se separa em partículas. A onda percorre uma superfície contínua.}
+\end{frame}
+\section{Conclusão}
+\subsection{Demonstração}
+\begin{frame}{Agora, a mesa em movimento}
+\parfoto{virada}{Ponto de partida da demonstração ao vivo.}{A mesma geometria que dá forma à cena orienta três ações do jogador: selecionar uma casa, reconhecer uma peça e trocar de partida.}
+\begin{enumerate}\small
+\item Mover uma peça, virar para damas e voltar à posição de xadrez.
+\item Orbitar o cavalo para observar o perfil, a perspectiva e a sombra.
+\item Abrir a galeria e passar do chafariz da praça às ondas do Templo.
+\end{enumerate}
+\end{frame}
+\end{document}

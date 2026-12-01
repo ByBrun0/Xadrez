@@ -26,11 +26,27 @@ def fonte(tamanho):
     return ImageFont.load_default(size=tamanho)
 
 
-def textura_face(damas=False):
-    imagem = Image.new("RGB",(1024,1024),(53,32,21))
+ACABAMENTOS = {"classico":"Clássico","marchetaria":"Marchetaria","esmaltado":"Esmaltado"}
+
+
+def textura_face(damas=False, contraste=False, acabamento="classico"):
+    fundo = {"classico":(53,32,21),"marchetaria":(63,37,29),"esmaltado":(19,43,61)}[acabamento]
+    imagem = Image.new("RGB",(1024,1024),fundo)
     desenho = ImageDraw.Draw(imagem)
     desenho.rounded_rectangle((8,8,1016,1016),radius=32,outline=(174,125,65),width=4)
-    cores = ((39,84,66),(221,217,187)) if damas else ((95,57,35),(225,207,170))
+    desenho.rounded_rectangle((18,18,1006,1006),radius=24,outline=(97,65,39),width=2)
+    desenho.rectangle((61,61,963,963),outline=(198,151,83),width=3)
+    cores = ((31,76,61),(221,220,187)) if damas else ((88,50,34),(230,211,176))
+    if acabamento=="marchetaria":
+        cores = ((52,66,47),(229,200,140)) if damas else ((93,44,30),(245,212,168))
+        for i in range(38,990,30):
+            for linha in (22,1002):
+                desenho.polygon(((i-5,linha),(i,linha-5),(i+5,linha),(i,linha+5)),
+                                fill=(189,131,74))
+    elif acabamento=="esmaltado":
+        cores = ((26,74,84),(214,232,223)) if damas else ((37,56,77),(221,229,237))
+    if contraste:
+        cores = ((13,51,38) if damas else (57,28,17), (255,244,215))
     # UV da face corresponde ao eixo x/z do mundo.
     for linha in range(8):
         for coluna in range(8):
@@ -38,16 +54,40 @@ def textura_face(damas=False):
             cor = cores[(linha+coluna)%2]
             desenho.rectangle((x,y,x+112,y+112), fill=cor)
             # Traços sutis de madeira, sem substituir a leitura das casas.
-            for faixa in range(8):
-                yy = y+faixa*14
-                tom = tuple(max(0,c-4) for c in cor)
-                desenho.line((x,yy,x+112,yy+2),fill=tom,width=1)
-    letra = fonte(23)
+            for faixa in range(0 if contraste else (3 if acabamento=="esmaltado" else 12)):
+                yy = y + faixa*9
+                tom = tuple(max(0,c-(3+faixa%3)) for c in cor)
+                if acabamento=="marchetaria":
+                    desenho.line((x+faixa*9,y,x,y+faixa*9),fill=tom)
+                    desenho.line((x+111,y+faixa*9,x+faixa*9,y+111),fill=tom)
+                else:
+                    desenho.line((x,yy,x+111,yy+2),fill=tom,width=1)
+            desenho.line((x,y,x+111,y),fill=tuple(min(255,c+7) for c in cor))
+    for x in (35,989):
+        for y in (35,989):
+            desenho.polygon(((x,y-13),(x+13,y),(x,y+13),(x-13,y)),
+                            outline=(205,161,87),fill=(104,69,44))
+            desenho.ellipse((x-4,y-4,x+4,y+4),fill=(224,185,112))
+    letra = fonte(32 if contraste else 23)
+    tinta = (255,244,215) if contraste else (219,180,118)
     for i in range(8):
         # x do mundo cresce para a esquerda do jogador branco.
-        desenho.text((120+i*112,32),"hgfedcba"[i],font=letra,fill=(219,180,118),anchor="mm")
-        desenho.text((32,120+i*112),str(8-i),font=letra,fill=(219,180,118),anchor="mm")
+        desenho.text((120+i*112,32),"hgfedcba"[i],font=letra,fill=tinta,anchor="mm")
+        desenho.text((32,120+i*112),str(8-i),font=letra,fill=tinta,anchor="mm")
+        desenho.text((120+i*112,992),"hgfedcba"[i],font=letra,fill=tinta,anchor="mm")
+        desenho.text((992,120+i*112),str(8-i),font=letra,fill=tinta,anchor="mm")
     return imagem
+
+
+def cantos_casa():
+    malha = Malha()
+    for x in (-1, 1):
+        for z in (-1, 1):
+            malha.quad(((x*.46,0,z*.46),(x*.32,0,z*.46),
+                        (x*.32,0,z*.425),(x*.46,0,z*.425)), (0,1,0))
+            malha.quad(((x*.46,0,z*.425),(x*.425,0,z*.425),
+                        (x*.425,0,z*.32),(x*.46,0,z*.32)), (0,1,0))
+    return malha
 
 
 def criar():

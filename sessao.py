@@ -123,7 +123,9 @@ class Sessao:
         self.limpar()
         self.aviso=""
 
-    def capturadas(self):
-        inicial=12 if self.lado else 16
-        tab=self.partida.posicao.tabuleiro
-        return tuple(inicial-sum(self.regras.cor(p)==lado for p in tab) for lado in (1,-1))
+    def capturadas(self, posicao=None):
+        inicial=self.partida.posicao_inicial.tabuleiro
+        tab=(posicao or self.partida.posicao).tabuleiro
+        cor=self.regras.cor
+        return tuple(sum(cor(p)==lado for p in inicial)-sum(cor(p)==lado for p in tab)
+                     for lado in (1,-1))

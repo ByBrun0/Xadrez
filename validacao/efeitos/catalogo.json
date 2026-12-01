@@ -1,0 +1,272 @@
+[
+  {
+    "nome": "Oceano",
+    "captura": "modelo-01.jpg",
+    "tri": 11552,
+    "lod": 2048,
+    "fps": 553.3,
+    "fps_lod": 723.1,
+    "instancias": 1,
+    "tipo": "oceano"
+  },
+  {
+    "nome": "Rio",
+    "captura": "modelo-02.jpg",
+    "tri": 23104,
+    "lod": 4096,
+    "fps": 575.0,
+    "fps_lod": 868.7,
+    "instancias": 1,
+    "tipo": "rio"
+  },
+  {
+    "nome": "Lago",
+    "captura": "modelo-03.jpg",
+    "tri": 23104,
+    "lod": 4096,
+    "fps": 747.7,
+    "fps_lod": 902.5,
+    "instancias": 1,
+    "tipo": "lago"
+  },
+  {
+    "nome": "Cachoeira",
+    "captura": "modelo-04.jpg",
+    "tri": 11564,
+    "lod": 2060,
+    "fps": 127.7,
+    "fps_lod": 176.4,
+    "instancias": 1,
+    "tipo": "cachoeira"
+  },
+  {
+    "nome": "Onda do templo",
+    "captura": "modelo-05.jpg",
+    "tri": 11552,
+    "lod": 2048,
+    "fps": 1042.0,
+    "fps_lod": 1145.3,
+    "instancias": 1,
+    "tipo": "onda"
+  },
+  {
+    "nome": "Splash",
+    "captura": "modelo-06.jpg",
+    "tri": 8652,
+    "lod": 2278,
+    "fps": 1208.1,
+    "fps_lod": 1451.6,
+    "instancias": 230,
+    "tipo": "splash"
+  },
+  {
+    "nome": "Gotas",
+    "captura": "modelo-07.jpg",
+    "tri": 170,
+    "lod": 84,
+    "fps": 1865.1,
+    "fps_lod": 1025.8,
+    "instancias": 85,
+    "tipo": "gotas"
+  },
+  {
+    "nome": "Jato alto",
+    "captura": "modelo-08.jpg",
+    "tri": 1300,
+    "lod": 650,
+    "fps": 606.1,
+    "fps_lod": 788.0,
+    "instancias": 650,
+    "tipo": "jato_alto"
+  },
+  {
+    "nome": "Jato baixo",
+    "captura": "modelo-09.jpg",
+    "tri": 840,
+    "lod": 420,
+    "fps": 977.1,
+    "fps_lod": 1211.7,
+    "instancias": 420,
+    "tipo": "jato_baixo"
+  },
+  {
+    "nome": "Chuva",
+    "captura": "modelo-10.jpg",
+    "tri": 1080,
+    "lod": 540,
+    "fps": 1213.0,
+    "fps_lod": 1669.7,
+    "instancias": 540,
+    "tipo": "chuva"
+  },
+  {
+    "nome": "Névoa volumétrica",
+    "captura": "modelo-11.jpg",
+    "tri": 12,
+    "lod": 12,
+    "fps": 96.7,
+    "fps_lod": 145.3,
+    "instancias": 1,
+    "tipo": "nevoa"
+  },
+  {
+    "nome": "Raios de luz",
+    "captura": "modelo-12.jpg",
+    "tri": 12,
+    "lod": 12,
+    "fps": 69.9,
+    "fps_lod": 104.2,
+    "instancias": 1,
+    "tipo": "raios"
+  },
+  {
+    "nome": "Poeira",
+    "captura": "modelo-13.jpg",
+    "tri": 1040,
+    "lod": 520,
+    "fps": 1024.6,
+    "fps_lod": 977.7,
+    "instancias": 520,
+    "tipo": "poeira"
+  },
+  {
+    "nome": "Areia ao vento",
+    "captura": "modelo-14.jpg",
+    "tri": 1580,
+    "lod": 790,
+    "fps": 1266.3,
+    "fps_lod": 1372.5,
+    "instancias": 790,
+    "tipo": "areia"
+  },
+  {
+    "nome": "Tumbleweed",
+    "captura": "modelo-15.jpg",
+    "tri": 7800,
+    "lod": 3840,
+    "fps": 868.5,
+    "fps_lod": 811.6,
+    "instancias": 1,
+    "tipo": "tumbleweed"
+  },
+  {
+    "nome": "Fogos de artifício",
+    "captura": "modelo-16.jpg",
+    "tri": 2600,
+    "lod": 1300,
+    "fps": 1065.1,
+    "fps_lod": 1201.6,
+    "instancias": 1300,
+    "tipo": "fogos"
+  },
+  {
+    "nome": "Foguete",
+    "captura": "modelo-17.jpg",
+    "tri": 494,
+    "lod": 364,
+    "fps": 1291.9,
+    "fps_lod": 1019.8,
+    "instancias": 1,
+    "tipo": "foguete"
+  },
+  {
+    "nome": "Fumaça de trem",
+    "captura": "modelo-18.jpg",
+    "tri": 12,
+    "lod": 12,
+    "fps": 97.1,
+    "fps_lod": 162.3,
+    "instancias": 1,
+    "tipo": "fumaca"
+  },
+  {
+    "nome": "Fogo de tocha",
+    "captura": "modelo-19.jpg",
+    "tri": 12,
+    "lod": 12,
+    "fps": 107.0,
+    "fps_lod": 149.6,
+    "instancias": 1,
+    "tipo": "fogo"
+  },
+  {
+    "nome": "Faíscas",
+    "captura": "modelo-20.jpg",
+    "tri": 360,
+    "lod": 180,
+    "fps": 1441.4,
+    "fps_lod": 1423.2,
+    "instancias": 180,
+    "tipo": "faiscas"
+  },
+  {
+    "nome": "Bioluminescência",
+    "captura": "modelo-21.jpg",
+    "tri": 840,
+    "lod": 420,
+    "fps": 1427.8,
+    "fps_lod": 903.9,
+    "instancias": 420,
+    "tipo": "bioluz"
+  },
+  {
+    "nome": "Feixe do farol",
+    "captura": "modelo-22.jpg",
+    "tri": 12,
+    "lod": 12,
+    "fps": 62.7,
+    "fps_lod": 101.0,
+    "instancias": 1,
+    "tipo": "farol"
+  },
+  {
+    "nome": "Feixe da nave",
+    "captura": "modelo-23.jpg",
+    "tri": 12,
+    "lod": 12,
+    "fps": 58.6,
+    "fps_lod": 104.1,
+    "instancias": 1,
+    "tipo": "nave"
+  },
+  {
+    "nome": "Supernova",
+    "captura": "modelo-24.jpg",
+    "tri": 12,
+    "lod": 12,
+    "fps": 103.2,
+    "fps_lod": 163.0,
+    "instancias": 1,
+    "tipo": "supernova"
+  },
+  {
+    "nome": "Relâmpago",
+    "captura": "modelo-25.jpg",
+    "tri": 960,
+    "lod": 960,
+    "fps": 1362.0,
+    "fps_lod": 1298.9,
+    "instancias": 1,
+    "tipo": "relampago"
+  },
+  {
+    "nome": "Lanternas subindo",
+    "captura": "modelo-26.jpg",
+    "tri": 3304,
+    "lod": 1652,
+    "fps": 1375.9,
+    "fps_lod": 867.0,
+    "instancias": 14,
+    "tipo": "lanternas"
+  },
+  {
+    "nome": "Folhas ao vento",
+    "captura": "modelo-27.jpg",
+    "tri": 840,
+    "lod": 136,
+    "fps": 1627.5,
+    "fps_lod": 1209.1,
+    "instancias": 35,
+    "tipo": "folhas"
+  }
+]

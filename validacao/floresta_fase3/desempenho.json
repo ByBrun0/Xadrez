@@ -1,0 +1,12 @@
+{
+  "gpu": "Intel(R) UHD Graphics",
+  "resolucao": [
+    1100,
+    800
+  ],
+  "fps": {
+    "baixa": 61.1,
+    "normal": 65.4,
+    "alta": 59.1
+  }
+}

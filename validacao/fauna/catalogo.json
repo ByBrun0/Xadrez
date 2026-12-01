@@ -1,0 +1,162 @@
+[
+  {
+    "nome": "Peixe-palhaço",
+    "captura": "modelo-01.jpg",
+    "tri": 4680,
+    "lod": 2340,
+    "fps": 2879.7,
+    "instancias": 1
+  },
+  {
+    "nome": "Peixe-cirurgião",
+    "captura": "modelo-02.jpg",
+    "tri": 4680,
+    "lod": 2340,
+    "fps": 2703.9,
+    "instancias": 1
+  },
+  {
+    "nome": "Sardinha",
+    "captura": "modelo-03.jpg",
+    "tri": 4680,
+    "lod": 2340,
+    "fps": 1582.6,
+    "instancias": 1
+  },
+  {
+    "nome": "Cardume",
+    "captura": "modelo-04.jpg",
+    "tri": 4680,
+    "lod": 2340,
+    "fps": 1025.5,
+    "instancias": 15
+  },
+  {
+    "nome": "Baleia-jubarte",
+    "captura": "modelo-05.jpg",
+    "tri": 19320,
+    "lod": 9660,
+    "fps": 2429.8,
+    "instancias": 1
+  },
+  {
+    "nome": "Golfinho",
+    "captura": "modelo-06.jpg",
+    "tri": 4760,
+    "lod": 2380,
+    "fps": 2785.4,
+    "instancias": 1
+  },
+  {
+    "nome": "Arraia",
+    "captura": "modelo-07.jpg",
+    "tri": 2920,
+    "lod": 1460,
+    "fps": 3502.4,
+    "instancias": 1
+  },
+  {
+    "nome": "Tartaruga-marinha",
+    "captura": "modelo-08.jpg",
+    "tri": 13760,
+    "lod": 6880,
+    "fps": 1012.0,
+    "instancias": 1
+  },
+  {
+    "nome": "Água-viva",
+    "captura": "modelo-09.jpg",
+    "tri": 6760,
+    "lod": 3380,
+    "fps": 747.0,
+    "instancias": 1
+  },
+  {
+    "nome": "Gaivota",
+    "captura": "modelo-10.jpg",
+    "tri": 10720,
+    "lod": 5360,
+    "fps": 1392.1,
+    "instancias": 1
+  },
+  {
+    "nome": "Pombo",
+    "captura": "modelo-11.jpg",
+    "tri": 11360,
+    "lod": 5680,
+    "fps": 1209.5,
+    "instancias": 1
+  },
+  {
+    "nome": "Andorinha",
+    "captura": "modelo-12.jpg",
+    "tri": 10720,
+    "lod": 5360,
+    "fps": 1038.0,
+    "instancias": 1
+  },
+  {
+    "nome": "Arara",
+    "captura": "modelo-13.jpg",
+    "tri": 12240,
+    "lod": 6120,
+    "fps": 1328.3,
+    "instancias": 1
+  },
+  {
+    "nome": "Macaco",
+    "captura": "modelo-14.jpg",
+    "tri": 9560,
+    "lod": 4780,
+    "fps": 1372.8,
+    "instancias": 1
+  },
+  {
+    "nome": "Cavalo",
+    "captura": "modelo-15.jpg",
+    "tri": 16200,
+    "lod": 8100,
+    "fps": 963.6,
+    "instancias": 1
+  },
+  {
+    "nome": "Camelo",
+    "captura": "modelo-16.jpg",
+    "tri": 11720,
+    "lod": 5860,
+    "fps": 717.9,
+    "instancias": 1
+  },
+  {
+    "nome": "Borboleta",
+    "captura": "modelo-17.jpg",
+    "tri": 3552,
+    "lod": 1824,
+    "fps": 1393.8,
+    "instancias": 1
+  },
+  {
+    "nome": "Vaga-lume",
+    "captura": "modelo-18.jpg",
+    "tri": 3280,
+    "lod": 1640,
+    "fps": 1096.8,
+    "instancias": 1
+  },
+  {
+    "nome": "Pedestres",
+    "captura": "modelo-19.jpg",
+    "tri": 11280,
+    "lod": 5640,
+    "fps": 888.0,
+    "instancias": 3
+  },
+  {
+    "nome": "Revoada",
+    "captura": "modelo-20.jpg",
+    "tri": 10720,
+    "lod": 5360,
+    "fps": 731.3,
+    "instancias": 9
+  }
+]

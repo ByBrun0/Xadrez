@@ -1,0 +1,18 @@
+{
+  "gpu": "Intel(R) UHD Graphics",
+  "resolucao": [
+    1100,
+    800
+  ],
+  "perfil": "normal",
+  "fps": {
+    "dia": 41.9,
+    "mares": 64.5,
+    "lanternas": 58.0,
+    "ventos": 47.3,
+    "orbitas": 54.1,
+    "floresta": 60.5,
+    "deserto": 76.4,
+    "faroeste": 77.5
+  }
+}

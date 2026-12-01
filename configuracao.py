@@ -20,15 +20,28 @@ class Qualidade:
     vento: bool
     pulsacao_luzes: bool
     luzes_locais: int
-    sombras_contato: bool
+    sombras_projetadas: bool
     levitacao: bool
     duracao_apresentacao: float
+    distancia_m: float
+    alcance_sombra_m: float
+    passos_nevoa: int
+    amostras_sombra: int
+    nivel_reflexo: int
+    brilho: float
+    profundidade_campo: float
 
 
 QUALIDADES = {
-    "normal": Qualidade(32, 1024, 32, 220, 8, True, True, 4, True, True, 2.2),
-    "baixa": Qualidade(16, 512, 16, 64, 0, False, False, 2, False, False, 1.2),
+    "normal": Qualidade(32,1024,32,220,8,True,True,6,True,True,2.2,62.,10.,1,3,1,.18,.72),
+    "baixa": Qualidade(16,512,16,64,0,False,False,4,False,False,1.2,46.,6.,0,0,0,0.,0.),
+    "alta": Qualidade(36,1024,40,380,12,True,True,6,True,True,2.2,92.,16.,3,5,2,.31,1.36),
 }
+
+
+def proxima_qualidade(nome):
+    nomes = tuple(QUALIDADES)
+    return nomes[(nomes.index(nome_qualidade(nome))+1)%len(nomes)]
 
 
 def nome_qualidade(nome):

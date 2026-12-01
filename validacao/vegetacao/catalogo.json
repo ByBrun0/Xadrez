@@ -1,0 +1,128 @@
+[
+  {
+    "nome": "Carvalho",
+    "triangulos": 19778,
+    "lod": 3102,
+    "captura": "modelo-01.jpg"
+  },
+  {
+    "nome": "Árvore de floresta",
+    "triangulos": 19778,
+    "lod": 3102,
+    "captura": "modelo-02.jpg"
+  },
+  {
+    "nome": "Figueira de selva",
+    "triangulos": 19994,
+    "lod": 3318,
+    "captura": "modelo-03.jpg"
+  },
+  {
+    "nome": "Palmeira",
+    "triangulos": 7320,
+    "lod": 1848,
+    "captura": "modelo-04.jpg"
+  },
+  {
+    "nome": "Árvore de ilha",
+    "triangulos": 19778,
+    "lod": 3102,
+    "captura": "modelo-05.jpg"
+  },
+  {
+    "nome": "Árvore ancestral",
+    "triangulos": 20268,
+    "lod": 3592,
+    "captura": "modelo-06.jpg"
+  },
+  {
+    "nome": "Folha solta",
+    "triangulos": 24,
+    "lod": null,
+    "captura": "modelo-07.jpg"
+  },
+  {
+    "nome": "Arbusto",
+    "triangulos": 5512,
+    "lod": null,
+    "captura": "modelo-08.jpg"
+  },
+  {
+    "nome": "Margaridas",
+    "triangulos": 3924,
+    "lod": null,
+    "captura": "modelo-09.jpg"
+  },
+  {
+    "nome": "Papoulas",
+    "triangulos": 2196,
+    "lod": null,
+    "captura": "modelo-10.jpg"
+  },
+  {
+    "nome": "Campânulas",
+    "triangulos": 2124,
+    "lod": null,
+    "captura": "modelo-11.jpg"
+  },
+  {
+    "nome": "Cipó",
+    "triangulos": 728,
+    "lod": null,
+    "captura": "modelo-12.jpg"
+  },
+  {
+    "nome": "Samambaia",
+    "triangulos": 8064,
+    "lod": null,
+    "captura": "modelo-13.jpg"
+  },
+  {
+    "nome": "Grama",
+    "triangulos": 1392,
+    "lod": null,
+    "captura": "modelo-14.jpg"
+  },
+  {
+    "nome": "Cogumelos",
+    "triangulos": 1344,
+    "lod": null,
+    "captura": "modelo-15.jpg"
+  },
+  {
+    "nome": "Algas",
+    "triangulos": 3294,
+    "lod": null,
+    "captura": "modelo-16.jpg"
+  },
+  {
+    "nome": "Coral ramificado",
+    "triangulos": 1764,
+    "lod": null,
+    "captura": "modelo-17.jpg"
+  },
+  {
+    "nome": "Coral em leque",
+    "triangulos": 3556,
+    "lod": null,
+    "captura": "modelo-18.jpg"
+  },
+  {
+    "nome": "Mandacaru",
+    "triangulos": 3460,
+    "lod": null,
+    "captura": "modelo-19.jpg"
+  },
+  {
+    "nome": "Palma florida",
+    "triangulos": 3460,
+    "lod": null,
+    "captura": "modelo-20.jpg"
+  },
+  {
+    "nome": "Pétalas",
+    "triangulos": 96,
+    "lod": null,
+    "captura": "modelo-21.jpg"
+  }
+]

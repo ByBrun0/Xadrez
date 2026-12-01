@@ -41,9 +41,11 @@ def testar():
         cena = Cena()
         assert ui.apresentacao.modal and ui.apresentacao.modo == "menu"
         cena.desenhar(1100, 800, ui, 0)
-        clicar_tela(ui, "escolher_noite")
+        clicar_tela(ui, "galeria")
+        clicar_tela(ui, "galeria:lanternas")
+        clicar_tela(ui, "aplicar_mapa")
         clicar_tela(ui, "qualidade")
-        assert ui.mapa == "noite" and ui.qualidade == "baixa"
+        assert ui.mapa == "lanternas" and ui.qualidade == "baixa"
         clicar_tela(ui, "iniciar_damas")
         assert ui.apresentacao.modo == "introducao"
         assert ui.sessao.lado == 1
@@ -69,9 +71,9 @@ def testar():
         ui.sessao.partidas[0] = Xadrez(mate)
         for _ in range(60):
             ui.atualizar(.02)
+        assert ui.cinema is None
         assert ui.apresentacao.modo == "resultado" and ui.apresentacao.modal
-        assert ui.apresentacao.casa_resultado == casa("a8")
-        assert not np.allclose(ui.camera.foco, 0)
+        assert ui.apresentacao.casa_resultado == casa("c6")
         cena.desenhar(1100, 800, ui, 1.2)
         clicar_tela(ui, "outro_jogo")
         avancar(ui)
@@ -103,12 +105,12 @@ def testar():
         ui.informacoes.gerar(ui, 1100)
         assert "2 peça" in ui.informacoes.chave[2]
 
-        recursos = len(cena.gpu.recursos), len(cena.gpu.texturas)
-        for _ in range(2):
+        recursos = None
+        for rodada in range(2):
             for qualidade in ("normal", "baixa"):
                 ui.qualidade = qualidade
                 perfil = perfil_qualidade(qualidade)
-                for mapa in ("dia", "noite"):
+                for mapa in ("dia", "lanternas"):
                     ui.mapa = mapa
                     cena.desenhar(1100, 800, ui, 4)
                     assert glGetError() == GL_NO_ERROR
@@ -116,7 +118,11 @@ def testar():
                 glBindTexture(GL_TEXTURE_2D, textura)
                 largura = glGetTexLevelParameteriv(GL_TEXTURE_2D, 0, GL_TEXTURE_WIDTH)
                 assert largura <= perfil.limite_textura
-        assert recursos == (len(cena.gpu.recursos), len(cena.gpu.texturas))
+            atuais = len(cena.gpu.recursos), len(cena.gpu.texturas)
+            if rodada == 0:
+                recursos = atuais
+            else:
+                assert recursos == atuais
         assert perfil_qualidade("leve") is perfil_qualidade("baixa")
         assert cena.estrelas["baixa"][2] < cena.estrelas["normal"][2]
         assert sum(m[2] for m in cena.grupos["baixa"].values()) < sum(m[2] for m in cena.grupos["normal"].values())

@@ -1,0 +1,330 @@
+[
+  {
+    "nome": "Pirâmide",
+    "captura": "modelo-01.jpg",
+    "tri": 1344,
+    "lod": 1344,
+    "fps": 1276.2,
+    "movel": false
+  },
+  {
+    "nome": "Obelisco",
+    "captura": "modelo-02.jpg",
+    "tri": 604,
+    "lod": 604,
+    "fps": 2296.0,
+    "movel": false
+  },
+  {
+    "nome": "Esfinge",
+    "captura": "modelo-03.jpg",
+    "tri": 14548,
+    "lod": 6324,
+    "fps": 1194.6,
+    "movel": false
+  },
+  {
+    "nome": "Colunata em ruínas",
+    "captura": "modelo-04.jpg",
+    "tri": 1204,
+    "lod": 564,
+    "fps": 1886.0,
+    "movel": false
+  },
+  {
+    "nome": "Arco do templo",
+    "captura": "modelo-05.jpg",
+    "tri": 1324,
+    "lod": 684,
+    "fps": 1804.3,
+    "movel": false
+  },
+  {
+    "nome": "Arco do salão",
+    "captura": "modelo-06.jpg",
+    "tri": 1828,
+    "lod": 1188,
+    "fps": 1868.0,
+    "movel": false
+  },
+  {
+    "nome": "Farol",
+    "captura": "modelo-07.jpg",
+    "tri": 1048,
+    "lod": 856,
+    "fps": 1638.4,
+    "movel": true
+  },
+  {
+    "nome": "Moinho",
+    "captura": "modelo-08.jpg",
+    "tri": 604,
+    "lod": 476,
+    "fps": 1977.4,
+    "movel": true
+  },
+  {
+    "nome": "Pagode",
+    "captura": "modelo-09.jpg",
+    "tri": 628,
+    "lod": 564,
+    "fps": 2166.4,
+    "movel": false
+  },
+  {
+    "nome": "Saloon",
+    "captura": "modelo-10.jpg",
+    "tri": 1648,
+    "lod": 1648,
+    "fps": 1157.4,
+    "movel": false
+  },
+  {
+    "nome": "Telégrafo",
+    "captura": "modelo-11.jpg",
+    "tri": 1728,
+    "lod": 1728,
+    "fps": 1747.2,
+    "movel": false
+  },
+  {
+    "nome": "Estação",
+    "captura": "modelo-12.jpg",
+    "tri": 2084,
+    "lod": 1572,
+    "fps": 2119.5,
+    "movel": false
+  },
+  {
+    "nome": "Armazém",
+    "captura": "modelo-13.jpg",
+    "tri": 1444,
+    "lod": 1444,
+    "fps": 1841.3,
+    "movel": false
+  },
+  {
+    "nome": "Locomotiva",
+    "captura": "modelo-14.jpg",
+    "tri": 2120,
+    "lod": 1512,
+    "fps": 1656.0,
+    "movel": false
+  },
+  {
+    "nome": "Vagão de passageiros",
+    "captura": "modelo-15.jpg",
+    "tri": 744,
+    "lod": 744,
+    "fps": 1669.9,
+    "movel": false
+  },
+  {
+    "nome": "Vagão de carga",
+    "captura": "modelo-16.jpg",
+    "tri": 672,
+    "lod": 672,
+    "fps": 1796.2,
+    "movel": false
+  },
+  {
+    "nome": "Trilhos",
+    "captura": "modelo-17.jpg",
+    "tri": 132,
+    "lod": 132,
+    "fps": 2568.5,
+    "movel": false
+  },
+  {
+    "nome": "Bote",
+    "captura": "modelo-18.jpg",
+    "tri": 1476,
+    "lod": 1476,
+    "fps": 2223.2,
+    "movel": false
+  },
+  {
+    "nome": "Barco à vela",
+    "captura": "modelo-19.jpg",
+    "tri": 1586,
+    "lod": 1586,
+    "fps": 1837.3,
+    "movel": false
+  },
+  {
+    "nome": "Escuna",
+    "captura": "modelo-20.jpg",
+    "tri": 1696,
+    "lod": 1696,
+    "fps": 1530.8,
+    "movel": false
+  },
+  {
+    "nome": "Balão",
+    "captura": "modelo-21.jpg",
+    "tri": 10892,
+    "lod": 4748,
+    "fps": 656.3,
+    "movel": false
+  },
+  {
+    "nome": "Dirigível",
+    "captura": "modelo-22.jpg",
+    "tri": 10928,
+    "lod": 4784,
+    "fps": 960.7,
+    "movel": false
+  },
+  {
+    "nome": "Nave alienígena",
+    "captura": "modelo-23.jpg",
+    "tri": 15456,
+    "lod": 6624,
+    "fps": 1252.2,
+    "movel": false
+  },
+  {
+    "nome": "Estação espacial",
+    "captura": "modelo-24.jpg",
+    "tri": 2368,
+    "lod": 1216,
+    "fps": 1458.1,
+    "movel": false
+  },
+  {
+    "nome": "Satélite",
+    "captura": "modelo-25.jpg",
+    "tri": 744,
+    "lod": 520,
+    "fps": 1973.3,
+    "movel": false
+  },
+  {
+    "nome": "Portal",
+    "captura": "modelo-26.jpg",
+    "tri": 55040,
+    "lod": 23808,
+    "fps": 702.0,
+    "movel": true
+  },
+  {
+    "nome": "Ilha flutuante",
+    "captura": "modelo-27.jpg",
+    "tri": 7438,
+    "lod": 3342,
+    "fps": 818.7,
+    "movel": false
+  },
+  {
+    "nome": "Ponte de corda",
+    "captura": "modelo-28.jpg",
+    "tri": 2752,
+    "lod": 2752,
+    "fps": 1725.1,
+    "movel": false
+  },
+  {
+    "nome": "Lanterna",
+    "captura": "modelo-29.jpg",
+    "tri": 252,
+    "lod": 252,
+    "fps": 989.4,
+    "movel": false
+  },
+  {
+    "nome": "Poste",
+    "captura": "modelo-30.jpg",
+    "tri": 420,
+    "lod": 324,
+    "fps": 2429.8,
+    "movel": false
+  },
+  {
+    "nome": "Chafariz",
+    "captura": "modelo-31.jpg",
+    "tri": 3584,
+    "lod": 1536,
+    "fps": 1369.1,
+    "movel": false
+  },
+  {
+    "nome": "Barril",
+    "captura": "modelo-32.jpg",
+    "tri": 924,
+    "lod": 828,
+    "fps": 1145.4,
+    "movel": false
+  },
+  {
+    "nome": "Cerca",
+    "captura": "modelo-33.jpg",
+    "tri": 2176,
+    "lod": 2176,
+    "fps": 2179.5,
+    "movel": false
+  },
+  {
+    "nome": "Catavento",
+    "captura": "modelo-34.jpg",
+    "tri": 312,
+    "lod": 216,
+    "fps": 803.0,
+    "movel": true
+  },
+  {
+    "nome": "Tocha",
+    "captura": "modelo-35.jpg",
+    "tri": 4760,
+    "lod": 2040,
+    "fps": 1459.8,
+    "movel": false
+  },
+  {
+    "nome": "Hieróglifos",
+    "captura": "modelo-36.jpg",
+    "tri": 9244,
+    "lod": 4636,
+    "fps": 1016.6,
+    "movel": false
+  },
+  {
+    "nome": "Pavilhão do oásis",
+    "captura": "modelo-37.jpg",
+    "tri": 172,
+    "lod": 172,
+    "fps": 1266.2,
+    "movel": false
+  },
+  {
+    "nome": "Aeroplano",
+    "captura": "modelo-38.jpg",
+    "tri": 5696,
+    "lod": 2624,
+    "fps": 1505.8,
+    "movel": true
+  },
+  {
+    "nome": "Buraco negro",
+    "captura": "modelo-39.jpg",
+    "tri": 34432,
+    "lod": 15488,
+    "fps": 1084.3,
+    "movel": true
+  },
+  {
+    "nome": "Poço do oásis",
+    "captura": "modelo-40.jpg",
+    "tri": 1416,
+    "lod": 680,
+    "fps": 1064.3,
+    "movel": false
+  },
+  {
+    "nome": "Oficina do Faroeste",
+    "captura": "modelo-41.jpg",
+    "tri": 2036,
+    "lod": 2036,
+    "fps": 2146.0,
+    "movel": false
+  }
+]

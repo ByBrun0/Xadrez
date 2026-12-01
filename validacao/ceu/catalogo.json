@@ -1,0 +1,149 @@
+[
+  {
+    "tipo": "cumulos",
+    "triangulos": 12,
+    "lod": 12,
+    "fps": 181.1,
+    "fps_lod": 306.4
+  },
+  {
+    "tipo": "cirros",
+    "triangulos": 12,
+    "lod": 12,
+    "fps": 180.9,
+    "fps_lod": 287.9
+  },
+  {
+    "tipo": "poente",
+    "triangulos": 12,
+    "lod": 12,
+    "fps": 174.4,
+    "fps_lod": 306.0
+  },
+  {
+    "tipo": "mar",
+    "triangulos": 12,
+    "lod": 12,
+    "fps": 150.4,
+    "fps_lod": 236.0
+  },
+  {
+    "tipo": "sol",
+    "triangulos": 12,
+    "lod": 12,
+    "fps": 633.6,
+    "fps_lod": 543.8
+  },
+  {
+    "tipo": "lua",
+    "triangulos": 12,
+    "lod": 12,
+    "fps": 1101.9,
+    "fps_lod": 560.1
+  },
+  {
+    "tipo": "estrelas",
+    "triangulos": 1280,
+    "lod": 640,
+    "fps": 3160.9,
+    "fps_lod": 2335.4
+  },
+  {
+    "tipo": "aurora",
+    "triangulos": 212,
+    "lod": 112,
+    "fps": 156.5,
+    "fps_lod": 265.9
+  },
+  {
+    "tipo": "nebulosa",
+    "triangulos": 492,
+    "lod": 252,
+    "fps": 143.1,
+    "fps_lod": 213.9
+  },
+  {
+    "tipo": "galaxia",
+    "triangulos": 3612,
+    "lod": 1812,
+    "fps": 157.9,
+    "fps_lod": 266.2
+  },
+  {
+    "tipo": "gasoso",
+    "triangulos": 12,
+    "lod": 12,
+    "fps": 856.8,
+    "fps_lod": 771.4
+  },
+  {
+    "tipo": "rochoso",
+    "triangulos": 12,
+    "lod": 12,
+    "fps": 1054.2,
+    "fps_lod": 595.4
+  },
+  {
+    "tipo": "aneis",
+    "triangulos": 12,
+    "lod": 12,
+    "fps": 1093.5,
+    "fps_lod": 443.2
+  },
+  {
+    "tipo": "luas",
+    "triangulos": 12,
+    "lod": 12,
+    "fps": 581.0,
+    "fps_lod": 397.6
+  },
+  {
+    "tipo": "atmosfera",
+    "triangulos": 12,
+    "lod": 12,
+    "fps": 438.5,
+    "fps_lod": 572.1
+  },
+  {
+    "tipo": "asteroides",
+    "triangulos": 12,
+    "lod": 12,
+    "fps": 200.4,
+    "fps_lod": 220.2
+  },
+  {
+    "tipo": "cometa",
+    "triangulos": 12,
+    "lod": 12,
+    "fps": 88.3,
+    "fps_lod": 158.4
+  },
+  {
+    "tipo": "meteoro",
+    "triangulos": 12,
+    "lod": 12,
+    "fps": 88.1,
+    "fps_lod": 155.9
+  },
+  {
+    "tipo": "cadente",
+    "triangulos": 12,
+    "lod": 12,
+    "fps": 93.6,
+    "fps_lod": 150.5
+  },
+  {
+    "tipo": "arco",
+    "triangulos": 12,
+    "lod": 12,
+    "fps": 82.5,
+    "fps_lod": 149.6
+  },
+  {
+    "tipo": "raios",
+    "triangulos": 12,
+    "lod": 12,
+    "fps": 147.3,
+    "fps_lod": 304.2
+  }
+]

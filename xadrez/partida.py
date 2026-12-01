@@ -41,6 +41,7 @@ def busca_mate(posicao, lado=None):
 class Partida:
     def __init__(self, posicao=None):
         self.posicao = regras.inicial() if posicao is None else posicao
+        self.posicao_inicial = self.posicao
         self.historico = []
         self.repeticoes = {}
         self.resultado = ""

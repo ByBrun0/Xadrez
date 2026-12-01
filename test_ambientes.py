@@ -10,7 +10,7 @@ from graficos.modificadores import cubo_subdividido, bevel, bend, banco_curvo
 from graficos.painel import Painel, dimensoes
 from interface import Interface
 from main import criar_janela
-from test_interface import ponto_tela, clicar_casa, avancar
+from test_interface import ponto_tela, clicar, clicar_casa, avancar
 from test_xadrez import casa
 
 
@@ -36,7 +36,7 @@ def testar():
         painel.atualizar(.02, (10, 100), 1100, 800)
     assert painel.abertura == 0
     assert dimensoes(1100)[0] == 1100
-    assert painel.clicar(1098, 400, 1100, 800) == "painel"
+    assert painel.clicar(1088, 400, 1100, 800) == "fixar_painel"
     for _ in range(20):
         painel.atualizar(.02, (1098, 400), 1100, 800)
     assert painel.abertura == 1
@@ -62,15 +62,35 @@ def testar():
         assert np.allclose(tela_fechado, ponto_tela(ui, 1.5, -2.5))
         ui.painel.gerar(ui)
         esquerda, largura = ui.painel.limites(1100)
-        ret=next(ret for ret,codigo in ui.painel.botoes if codigo=="mapa")
+        ret = next(ret for ret,codigo in ui.painel.botoes if codigo=="fixar_painel")
+        fixar_x = esquerda + (ret[0]+ret[2])/2 * largura/276
+        fixar_y = (ret[1]+ret[3])/2
+        clicar(ui, fixar_x, fixar_y)
+        assert ui.painel.fixado
+        ui.cursor = (10, 100)
+        for _ in range(80):
+            ui.atualizar(.02)
+        assert ui.painel.abertura == 1
+        clicar(ui, fixar_x, fixar_y)
+        assert not ui.painel.fixado
+        ret = next(ret for ret,codigo in ui.painel.botoes if codigo=="aba_praca")
+        clicar(ui, esquerda + (ret[0]+ret[2])/2 * largura/276, (ret[1]+ret[3])/2)
+        ui.painel.gerar(ui)
+        assert ui.painel.aba == "praca"
+        assert not any(codigo=="novo" for _,codigo in ui.painel.botoes)
+        ret=next(ret for ret,codigo in ui.painel.botoes if codigo=="galeria")
         codigo = ui.painel.clicar(esquerda + largura / 2, (ret[1]+ret[3])/2, 1100, 800)
-        assert codigo == "mapa"
+        assert codigo == "galeria"
         ui.comando(codigo)
-        assert ui.mapa == "noite"
+        assert not any(codigo=="mapa" for _,codigo in ui.painel.botoes)
+        assert "noite" not in MAPAS
+        ui.comando_tela("galeria:lanternas")
+        ui.comando_tela("aplicar_mapa")
+        assert ui.mapa == "lanternas"
         cena.desenhar(1100, 800, ui, 0)
         assert glGetError() == GL_NO_ERROR
         ui.tecla(janela, glfw.KEY_M, 0, glfw.PRESS, 0)
-        assert ui.mapa == "dia"
+        assert ui.mapa == "lanternas"
         assert tuple(p.posicao for p in ui.sessao.partidas) == posicoes
         cena.desenhar(1100, 800, ui, 0)
         assert glGetError() == GL_NO_ERROR

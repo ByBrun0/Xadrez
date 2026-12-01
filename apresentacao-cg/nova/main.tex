@@ -1,0 +1,395 @@
+\documentclass[11pt,aspectratio=43]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[brazil]{babel}
+\usepackage{booktabs,tabularx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% Dados que mudam a cada apresentação. Os nomes curtos entram no rodapé.
+\title{Uma mesa, dois jogos e oito mundos}
+\subtitle{Xadrez e damas em um ambiente 3D interativo}
+\author[Projeto de Computação Gráfica]{Bruno Prado dos Santos e Lucas Cerqueira Portela}
+\institute[Computação Gráfica]{Professor Raulivan Rodrigo da Silva\\Computação Gráfica $\cdot$ UFCIMG}
+\date{Dezembro de 2026}
+\newcommand{\ArquivoLogo}{figuras/logo.png}
+
+% Identidade visual
+\definecolor{AzulTema}{HTML}{2D5AAA}
+\definecolor{AzulSuave}{HTML}{DCE4F5}
+\definecolor{AzulMenuInativo}{HTML}{ABBDDD}
+\definecolor{RodapeEsquerda}{HTML}{4F5E83}
+\definecolor{RodapeCentro}{HTML}{374873}
+\definecolor{RodapeDireita}{HTML}{14285A}
+\definecolor{LaranjaGrafico}{HTML}{D97726}
+
+\setbeamersize{text margin left=1cm,text margin right=1cm}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{structure}{fg=AzulTema}
+\setbeamercolor{frametitle}{fg=AzulTema,bg=white}
+\setbeamerfont{frametitle}{family=\rmfamily,size=\Large}
+\setbeamertemplate{itemize item}[triangle]
+\setbeamertemplate{itemize subitem}[triangle]
+\setbeamertemplate{enumerate item}[default]
+\setbeamercolor{destaque}{fg=black,bg=AzulSuave}
+
+% Menu em duas linhas com links para as seções e subseções.
+\setbeamercolor{menu}{fg=white,bg=AzulTema}
+\setbeamerfont{menu}{size=\tiny}
+\setbeamercolor{section in head/foot}{fg=white,bg=AzulTema}
+\setbeamercolor{subsection in head/foot}{fg=white,bg=AzulTema}
+\setbeamertemplate{section in head/foot}{\insertsectionhead}
+\setbeamertemplate{section in head/foot shaded}{%
+  \textcolor{AzulMenuInativo}{\insertsectionhead}}
+\setbeamertemplate{subsection in head/foot}{\insertsubsectionhead}
+\setbeamertemplate{subsection in head/foot shaded}{%
+  \textcolor{AzulMenuInativo}{\insertsubsectionhead}}
+\newif\ifmodeloreferencias
+\setbeamertemplate{headline}{%
+  \vbox{\offinterlineskip
+    \hbox{%
+      \begin{beamercolorbox}[wd=\paperwidth,ht=2.25ex,dp=.95ex]{menu}
+        \usebeamerfont{menu}%
+        \ifmodeloreferencias
+          \hspace*{3mm}\insertsectionhead
+        \else
+          \insertsectionnavigationhorizontal{\paperwidth}{\hskip1mm}{\hskip1mm}%
+        \fi
+      \end{beamercolorbox}%
+    }%
+    \hbox{%
+      \begin{beamercolorbox}[wd=\paperwidth,ht=2.25ex,dp=.95ex]{menu}
+        \usebeamerfont{menu}%
+        \ifmodeloreferencias\else
+          \insertsubsectionnavigationhorizontal{\paperwidth}{\hskip1mm}{\hskip1mm}%
+        \fi
+      \end{beamercolorbox}%
+    }%
+  }%
+}
+
+% Rodapé com instituição, autoria e contador. O apêndice tem contador próprio.
+\setbeamercolor{rodape instituicao}{fg=white,bg=RodapeEsquerda}
+\setbeamercolor{rodape autoria}{fg=white,bg=RodapeCentro}
+\setbeamercolor{rodape numero}{fg=white,bg=RodapeDireita}
+\setbeamertemplate{page number in head/foot}[appendixframenumber]
+\setbeamertemplate{footline}{%
+  \leavevmode
+  \hbox{%
+    \begin{beamercolorbox}[wd=.22\paperwidth,ht=2.25ex,dp=.95ex,leftskip=1.1mm]{rodape instituicao}
+      \bfseries\insertshortinstitute
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.56\paperwidth,ht=2.25ex,dp=.95ex,center]{rodape autoria}
+      \bfseries\insertshortauthor
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.22\paperwidth,ht=2.25ex,dp=.95ex,rightskip=1.1mm plus 1fil]{rodape numero}
+      \hfill\bfseries\usebeamertemplate{page number in head/foot}%
+    \end{beamercolorbox}%
+  }%
+}
+
+% Logotipo substituível. Sem arquivo, o espaço aparece como marcador.
+\newcommand{\ExibirLogo}[2]{%
+  \IfFileExists{\ArquivoLogo}{%
+    \includegraphics[width=#1,height=#2,keepaspectratio]{\ArquivoLogo}%
+  }{%
+    \begingroup
+    \setlength{\fboxsep}{0pt}%
+    \textcolor{AzulTema}{\fbox{%
+      \parbox[c][#2][c]{\dimexpr#1-2\fboxrule\relax}{%
+        \centering\scriptsize\bfseries CG}}}%
+    \endgroup
+  }%
+}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \vspace*{2.7mm}%
+  \hbox to \textwidth{%
+    \begin{minipage}[c]{.77\textwidth}
+      \raggedright\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}%
+      \insertframetitle\par
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{.21\textwidth}
+      \raggedleft\ExibirLogo{.96\linewidth}{6.2mm}%
+    \end{minipage}%
+  }%
+  \vspace*{1.3mm}%
+}
+
+% Componentes reutilizáveis
+% \Destaque{rótulo opcional}{mensagem}. Passe {} para omitir o rótulo.
+\newenvironment{FaixaAzul}{%
+  \par\addvspace{2mm}%
+  \begin{beamercolorbox}[wd=\linewidth,sep=1.7mm]{destaque}%
+    \raggedright
+}{%
+  \end{beamercolorbox}%
+  \par
+}
+\newcommand{\Destaque}[2]{%
+  \begin{FaixaAzul}
+    \ifblank{#1}{}{\textbf{#1}\enspace}#2%
+  \end{FaixaAzul}%
+}
+
+% \FiguraModelo{arquivo}{altura máxima}{descrição do marcador}{legenda}.
+% Se o arquivo não estiver disponível, aparece um quadro editável.
+\newcommand{\FiguraModelo}[4]{%
+  \par\begingroup\centering
+  \IfFileExists{#1}{%
+    \includegraphics[width=\linewidth,height=#2,keepaspectratio]{#1}%
+  }{%
+    \setlength{\fboxsep}{0pt}%
+    \textcolor{AzulTema}{\fbox{%
+      \parbox[c][#2][c]{\dimexpr\linewidth-2\fboxrule\relax}{%
+        \centering\small #3}}}%
+  }%
+  \par
+  \ifblank{#4}{}{\smallskip{\footnotesize #4\par}}%
+  \endgroup
+}
+
+\tikzset{
+  caixa azul/.style={
+    draw=AzulTema,fill=AzulSuave,rounded corners=1.2pt,
+    line width=.45pt,align=center,font=\small,inner sep=2.2pt
+  },
+  etapa/.style={caixa azul,text width=18mm,minimum height=14mm},
+  indicador/.style={caixa azul,text width=27mm,minimum height=13mm},
+  seta de fluxo/.style={draw=AzulTema,-{Stealth[length=1.6mm]},line width=.65pt}
+}
+\newcommand{\ValorIndicador}[2]{%
+  {\Large\bfseries\color{AzulTema}#1}\\[-.2ex]{\scriptsize #2}%
+}
+
+\newcommand{\parfoto}[3]{\begin{columns}[c,onlytextwidth]
+\begin{column}{.54\linewidth}\FiguraModelo{figuras/#1.jpg}{33mm}{#2}{#2}\end{column}
+\begin{column}{.42\linewidth}\small #3\end{column}
+\end{columns}\medskip}
+\begin{document}
+
+% Capa centralizada. O logotipo aqui é maior que nos demais slides.
+\begin{frame}
+  \centering
+  \ExibirLogo{46mm}{13mm}\par
+  \vspace{4mm}
+  {\rmfamily\large\color{AzulTema}\inserttitle\par}
+  \smallskip
+  {\rmfamily\color{AzulTema}\insertsubtitle\par}
+  \vspace{4mm}
+  \insertauthor\par
+  \vspace{3mm}
+  {\small\insertinstitute\par}
+  \vspace{3mm}
+  \insertdate\note{Bruno: Vamos apresentar uma mesa que permite manter duas partidas em oito mundos. Depois dos slides, vamos demonstrar as escolhas gráficas no próprio jogo.}
+\end{frame}
+
+
+\section{Introdução}
+\subsection{Proposta}
+\begin{frame}{Roteiro}
+\begin{enumerate}\item A mesa reversível e a experiência que queríamos construir.
+\item Do mouse à casa e do perfil à peça tridimensional.
+\item Luz, sombra e movimento nos oito ambientes.
+\item Resultados, limites e demonstração no jogo.\end{enumerate}
+\note{Lucas: Vamos acompanhar duas ações simples, escolher uma casa e virar a mesa. Elas vão ligar as decisões gráficas à experiência de jogar.}
+\end{frame}
+\begin{frame}{Por que um tabuleiro 3D?}
+\begin{itemize}\item Uma grade regular permite perceber de imediato um erro de alinhamento.
+\item As peças precisam ser reconhecíveis em ângulos e distâncias diferentes.
+\item O cenário pode mudar de luz e de cor sem comprometer a leitura da partida.\end{itemize}
+\note{Bruno: Um tabuleiro familiar oferece uma referência visual exigente. Se uma peça parece flutuar ou se o clique cai na casa vizinha, o jogador percebe.}
+\end{frame}
+\begin{frame}{Uma mesa, duas partidas}
+\FiguraModelo{figuras/virada.jpg}{49mm}{}{Durante o giro, a segunda face entra em cena.}
+\note{Lucas: O xadrez ocupa uma face e as damas brasileiras ocupam a outra. O interesse está em poder voltar ao mesmo lance.}
+\end{frame}
+\begin{frame}{Quando um giro vira um comando?}
+\Destaque{Questão de projeto}{Como usar uma transformação geométrica para trocar de jogo e preservar as duas partidas?}\begin{enumerate}\item Ao iniciar a virada, a sessão registra a face de destino.
+\item Enquanto a mesa gira, a sessão está ocupada.
+\item Ao concluir a animação, o destino passa a ser a face ativa.\end{enumerate}
+\note{Bruno: A troca precisa ter um instante bem definido. O fim da animação é esse instante no código da sessão.}
+\end{frame}
+\section{Objetivos}
+\subsection{Experiência}
+\begin{frame}{Objetivos do projeto}
+\Destaque{Objetivo geral}{Construir uma mesa 3D interativa para jogar xadrez e damas brasileiras em oito ambientes.}\begin{enumerate}\item Manter o estado de cada partida ao alternar a face.
+\item Permitir seleção precisa das casas e exploração por câmera.
+\item Tornar peças, materiais e fenômenos ambientais reconhecíveis.\end{enumerate}
+\note{Lucas: Para avaliar o funcionamento, escolhemos ações que o público pode repetir. Vamos retomá-las na demonstração.}
+\end{frame}
+\begin{frame}{O que o jogador controla}
+\relax{\small\renewcommand{\arraystretch}{1.13}\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule Ação & Resposta do jogo\\\midrule
+Virar a mesa & Alterna entre duas partidas independentes.\\
+Arrastar uma peça & Seleciona a origem e indica a casa de destino.\\
+Orbitar e aproximar & Revela os perfis que distinguem as peças.\\
+Abrir o painel & Dá acesso aos controles da partida.\\
+Explorar a galeria & Permite escolher entre oito ambientes.\\
+\bottomrule\end{tabularx}\par}
+\note{Bruno: O mouse participa tanto do jogo quanto da exploração da cena. A interface precisa distinguir essas intenções.}
+\end{frame}
+\section{Metodologia}
+\subsection{Arquitetura}
+\begin{frame}{Da entrada à tela}
+\centering\begin{tikzpicture}[node distance=2mm]\node[etapa] (n0) {Entrada};
+\node[etapa,right=of n0] (n1) {Estado};
+\node[etapa,right=of n1] (n2) {Cena 3D};
+\node[etapa,right=of n2] (n3) {GPU};
+\node[etapa,right=of n3] (n4) {Tela};\draw[seta de fluxo] (n0) -- (n1);
+\draw[seta de fluxo] (n1) -- (n2);
+\draw[seta de fluxo] (n2) -- (n3);
+\draw[seta de fluxo] (n3) -- (n4);\end{tikzpicture}\par\medskip\raggedright\begin{itemize}\item Python e GLFW recebem eventos. A sessão mantém as duas partidas.
+\item NumPy prepara matrizes e malhas. PyOpenGL envia os dados ao OpenGL 3.3; Pillow produz texturas da interface.
+\item Execução no Windows com Python. O pip instala as dependências e o jogo inicia com \texttt{python main.py}.\end{itemize}
+\note{Lucas: Siga um evento da esquerda para a direita. O código de regras atualiza a partida antes de o renderizador desenhar o quadro.}
+\end{frame}
+\begin{frame}{Das aulas ao tabuleiro}
+\relax{\small\renewcommand{\arraystretch}{1.13}\begin{tabularx}{\linewidth}{@{}llX@{}}\toprule Aulas & Conceito & Aplicação ou relação\\\midrule
+02--05 & Dados, entrada e pixels & Estado, mouse e bordas rasterizadas pela GPU. Bresenham explica a discretização.\\
+06--07 & Cor e alfa & RGB nos materiais; transparência nos halos.\\
+08 & Coordenadas & Do pixel da janela à casa.\\
+09--14 & Transformações & Mover, dimensionar, girar e compor matrizes.\\
+15 & Malhas 3D & Triângulos com cores por vértice.\\
+\bottomrule\end{tabularx}\par}
+\note{Bruno: A relação com as aulas pode ser direta ou conceitual. Por exemplo, estudamos Bresenham para entender a grade de pixels, mas a rasterização do jogo fica com o OpenGL.}
+\end{frame}
+\begin{frame}{Das aulas aos ambientes}
+\relax{\small\renewcommand{\arraystretch}{1.13}\begin{tabularx}{\linewidth}{@{}llX@{}}\toprule Aulas & Conceito & Aplicação ou relação\\\midrule
+16--19 & Texturas e câmera & Painel em textura e órbita em perspectiva.\\
+20 & OpenGL & Modelos locais posicionados na cena.\\
+21--23 & Curvas e superfícies & Pescoço do cavalo e bases de revolução.\\
+24--25 & Deformação e partículas & Copas ao vento e gotas do chafariz.\\
+26 & Luz e material & Lanternas, brilho especular e sombras.\\
+27 & Água & Ondas e reflexão do céu.\\
+\bottomrule\end{tabularx}\par}
+\note{Lucas: A peça de xadrez reúne vários desses assuntos em um único objeto. Vamos abrir sua construção depois de explicar como selecioná-la.}
+\end{frame}
+\subsection{Geometria}
+\begin{frame}{Do pixel à casa}
+\begin{enumerate}\item Converter o clique em coordenadas normalizadas da área da cena.
+\item Aplicar $(PV)^{-1}$ aos pontos $(x,y,-1,1)$ e $(x,y,1,1)$; dividir cada resultado por $w$.
+\item Chamar os pontos de perto e longe de $a,b$. Intersectar o raio $a+t(b-a)$ com o plano $y=h$.\end{enumerate}\[t=\frac{h-a_y}{b_y-a_y},\qquad q=a+t(b-a).\]\Destaque{Seleção}{Descartamos raios paralelos ou interseções atrás da câmera. As coordenadas horizontais de $q$ identificam a casa.}
+\note{Bruno: A profundidade do clique não vem do mouse. Conhecer o plano da mesa resolve essa ambiguidade.}
+\end{frame}
+\begin{frame}{Do perfil à superfície}
+\centering\begin{tikzpicture}[scale=.85]
+\draw[->] (0,0)--(0,2.8) node[above]{altura};\draw[->] (0,0)--(2,0) node[right]{raio};
+\draw[very thick,AzulTema] (.95,.05)--(1.1,.25)--(.7,.55)--(.36,1.4)--(.57,1.8)--(.28,2.1);
+\draw[->,thick] (2.7,1)--(3.8,1);
+\foreach \y/\x in {0/1,.25/1.1,.55/.7,1.4/.36,1.8/.57,2.1/.28}{\draw[AzulTema] (5,\y) ellipse [x radius=\x,y radius=.12];}
+\end{tikzpicture}\par{\footnotesize Perfil esquemático e anéis obtidos por rotação.}\medskip\Destaque{Primitivas gráficas}{Cada par de raio e altura gera um anel. Unir vértices de anéis vizinhos forma os triângulos da superfície.}
+\note{Lucas: Imagine as peças torneadas a partir desse contorno. O número de setores determina quantos triângulos aproximam cada volta.}
+\end{frame}
+\begin{frame}{A curva do pescoço do cavalo}
+\[ B(u)=(1-u)^3P_0+3(1-u)^2uP_1+3(1-u)u^2P_2+u^3P_3. \]\relax{\small\renewcommand{\arraystretch}{1.13}\begin{tabularx}{\linewidth}{@{}lXlX@{}}\toprule Controle & $(y,z)$ & Controle & $(y,z)$\\\midrule
+$P_0$ & $(0{,}38;-0{,}05)$ & $P_1$ & $(0{,}68;-0{,}24)$\\
+$P_2$ & $(1{,}05;-0{,}20)$ & $P_3$ & $(1{,}24;0{,}03)$\\
+\bottomrule\end{tabularx}\par}\Destaque{Da curva ao volume}{Para cada $u$ entre zero e um, o código calcula o centro de uma seção. A largura e a profundidade dessa seção variam ao longo do pescoço.}
+\note{Bruno: Os controles estão no plano vertical da peça. Os dois pontos internos puxam a curva para trás e dão ao cavalo seu perfil característico.}
+\end{frame}
+\begin{frame}{Escala, rotação e translação}
+\[p_{\rm mundo}=T\,R\,S\,p_{\rm local}\]\begin{itemize}\item A escala dá porte ao modelo no seu sistema local.
+\item A rotação orienta a malha; a translação a coloca no cenário.
+\item Na virada, a mesa percorre meia-volta no espaço. Uma reflexão espelharia a geometria e inverteria sua orientação.\end{itemize}
+\note{Lucas: Leia o produto da direita para a esquerda. Trocar a ordem muda inclusive o ponto em torno do qual o modelo gira.}
+\end{frame}
+\begin{frame}{Duas referências para a mesma tela}
+\FiguraModelo{figuras/arraste.jpg}{34mm}{}{A mesa em perspectiva e os controles junto à borda da tela.}\begin{itemize}\item Cena 3D: a órbita desloca o olho ao redor do alvo; as casas mantêm suas coordenadas no mundo.
+\item Interface: Pillow desenha texto em textura; o painel ocupa coordenadas de tela.\end{itemize}
+\note{Bruno: Observe o tamanho aparente das casas ao fundo. O texto continua legível porque o painel não passa pela perspectiva da mesa.}
+\end{frame}
+\subsection{Luz e efeitos}
+\begin{frame}{Cor, material e distância}
+\FiguraModelo{figuras/barcos.jpg}{33mm}{}{Salão das Lanternas Suspensas, com luzes locais sobre o lago.}\begin{itemize}\item RGB define a cor de base; a contribuição das luzes pontuais diminui com a distância.
+\item A intensidade e o expoente especular distinguem bronze polido e pedra fosca. O canal alfa controla a opacidade.\end{itemize}
+\note{Lucas: Uma lanterna ilumina principalmente a sua vizinhança. Ao mover a câmera, o destaque especular também muda porque depende da direção do observador.}
+\end{frame}
+\begin{frame}{Como a sombra encontra a casa}
+\begin{enumerate}\item Gerar uma silhueta simplificada da peça.
+\item Deslocar seus vértices horizontalmente conforme a altura e a direção da luz; projetá-los sobre a mesa.
+\item Misturar a silhueta com a cor da casa por alfa. O estêncil limita a sobreposição dentro de cada amostra.\end{enumerate}\Destaque{Resultado}{As bordas da sombra podem ser mais leves que o centro, e o padrão do tabuleiro permanece visível.}
+\note{Bruno: Uma silhueta simplificada basta para apoiar visualmente a peça no tabuleiro. O plano da mesa é conhecido de antemão.}
+\end{frame}
+\begin{frame}{Três maneiras de animar o ambiente}
+\begin{columns}[T,onlytextwidth]\begin{column}{.30\textwidth}\textbf{Vento}\par\medskip A dobra varia ao longo da planta. A copa oscila mais que a base.\end{column}
+\begin{column}{.30\textwidth}\textbf{Chafariz}\par\medskip Cada gota nasce com velocidade, cai sob gravidade e tem vida útil.\end{column}
+\begin{column}{.30\textwidth}\textbf{Ondas}\par\medskip A soma de ondas altera altura e normal. O termo de Fresnel reforça o reflexo em ângulos rasantes.\end{column}\end{columns}\bigskip\Destaque{O que se move?}{No vento, deformamos vértices. No jato, acompanhamos gotas. Na água, avaliamos uma superfície ao longo do tempo.}
+\note{Lucas: O mesmo relógio alimenta três modelos diferentes. Compare uma gota que termina sua trajetória com uma crista que se propaga pela superfície.}
+\end{frame}
+\section{Resultados}
+\subsection{Ambientes}
+\begin{frame}{Oito ambientes jogáveis}
+\relax{\small\renewcommand{\arraystretch}{1.13}\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule Ambiente & O que observar\\\midrule
+Praça diurna & Jatos dos chafarizes e ciclo de iluminação.\\
+Floresta · Jungle & Copas, cipós e macacos entre as árvores.\\
+Faroeste & Trem em movimento junto à rua de terra.\\
+Deserto & Caravana entre dunas e pilares de arenito.\\
+Templo das Marés & Ondas, reflexo do céu e recifes.\\
+Jardim dos Ventos & Vegetação ao vento e ilhas suspensas.\\
+Observatório das Órbitas & Satélites e anéis no cenário espacial.\\
+Salão das Lanternas Suspensas & Barcos no lago sob lanternas quentes.\\
+\bottomrule\end{tabularx}\par}
+\note{Bruno: Cada mapa tem um fenômeno fácil de apontar. As regras e a geometria das casas permanecem reconhecíveis nos oito.}
+\end{frame}
+\begin{frame}{Quatro vistas do jogo}
+\centering\begin{columns}[T,onlytextwidth]\begin{column}{.48\textwidth}\FiguraModelo{figuras/fonte.jpg}{23mm}{}{Praça diurna}\end{column}\begin{column}{.48\textwidth}\FiguraModelo{figuras/onda.jpg}{23mm}{}{Templo das Marés}\end{column}\end{columns}\medskip
+\begin{columns}[T,onlytextwidth]\begin{column}{.48\textwidth}\FiguraModelo{figuras/jardim.jpg}{23mm}{}{Jardim dos Ventos}\end{column}\begin{column}{.48\textwidth}\FiguraModelo{figuras/barcos.jpg}{23mm}{}{Salão das Lanternas Suspensas}\end{column}\end{columns}
+\note{Lucas: Compare a escala dos jatos e das ondas na primeira linha. Na segunda, observe como a paleta e a luz diferenciam o jardim do salão.}
+\end{frame}
+\subsection{Entregas}
+\begin{frame}{Objetivos e entregas}
+\relax{\small\renewcommand{\arraystretch}{1.13}\begin{tabularx}{\linewidth}{@{}XXl@{}}\toprule Objetivo & Entrega verificável & Situação\\\midrule
+Alternar partidas & Duas partidas na sessão; troca da face ativa ao fim da virada. & Implementado\\
+Selecionar casas & Raio do clique intersecta o plano da mesa. & Implementado\\
+Reconhecer peças & Coleções com perfis próprios e câmera orbital. & Implementado\\
+Explorar ambientes & Galeria com os oito mapas e abertura cinematográfica. & Implementado\\
+\bottomrule\end{tabularx}\par}
+\note{Bruno: Podemos conferir essas entregas diretamente no programa. A demonstração vai combinar a primeira, a segunda e a terceira em uma única jogada.}
+\end{frame}
+\begin{frame}{Três problemas e suas soluções}
+\relax{\small\renewcommand{\arraystretch}{1.13}\begin{tabularx}{\linewidth}{@{}XX@{}}\toprule Desafio & Decisão no código\\\midrule
+Evitar comandos durante o giro & A sessão fica ocupada durante a animação.\\
+Evitar sombras escuras em excesso & O estêncil limita quantas vezes cada lote escurece um pixel.\\
+Evitar um sol aparentemente próximo & Nos seis mapas ajustados, a posição do astro acompanha a translação do observador.\\
+\bottomrule\end{tabularx}\par}
+\note{Lucas: O problema do sol aparecia quando a câmera se deslocava. Manter a direção aparente do astro reduziu a paralaxe que o fazia parecer próximo.}
+\end{frame}
+\section{Conclusão}
+\subsection{Síntese}
+\begin{frame}{Limites e próximos experimentos}
+\relax{\small\renewcommand{\arraystretch}{1.13}\begin{tabularx}{\linewidth}{@{}XX@{}}\toprule Limite atual & Experimento proposto\\\midrule
+A sombra das peças usa um plano receptor. & Comparar a projeção planar com sombras sobre degraus.\\
+O reflexo procedural da água usa a cor do céu. & Comparar esse resultado com uma reflexão da geometria próxima.\\
+O áudio da abertura usa winsound no Windows. & Avaliar uma saída de áudio multiplataforma.\\
+\bottomrule\end{tabularx}\par}
+\note{Bruno: São propostas de investigação, não entregas prometidas. Cada uma amplia uma aproximação que hoje tem um propósito bem definido.}
+\end{frame}
+\begin{frame}{Quando a animação termina, o jogo muda}
+\Destaque{Resposta à questão de projeto}{A rotação comunica a troca ao jogador. O término da animação seleciona a outra partida, enquanto a sessão conserva as duas posições.}\begin{itemize}\item A matemática da câmera permite apontar para uma casa conhecida.
+\item Curvas e iluminação dão identidade às peças.
+\item Os oito mundos mudam a leitura visual ao redor do mesmo tabuleiro.\end{itemize}
+\note{Lucas: A virada tornou visível uma mudança de estado. Essa ligação entre regra e imagem foi o principal aprendizado do projeto.}
+\end{frame}
+\subsection{Ao vivo}
+\begin{frame}{Demonstração ao vivo}
+\begin{enumerate}\item Mover uma peça no xadrez, virar para damas e voltar à posição anterior.
+\item Orbitar o cavalo e observar pescoço, perspectiva e sombra.
+\item Abrir a galeria e passar do chafariz da praça às ondas do Templo das Marés.\end{enumerate}\Destaque{Tempo reservado}{5 minutos no jogo.}
+\note{Bruno: Vamos sair dos slides e começar por um lance fácil de reconhecer quando a mesa voltar. Depois, vamos aproximar a câmera e visitar os dois ambientes de água.}
+\end{frame}
+\begin{frame}{Materiais e referências}
+\begin{itemize}\item Exercícios da disciplina em \texttt{Aulas/computacao-grafica-python}, em especial superfície, modificadores, partículas, iluminação e lago.
+\item Python, NumPy, GLFW, PyOpenGL e Pillow. Dependências registradas em \texttt{requirements.txt}.
+\item Modelos e texturas procedurais do próprio jogo em \texttt{graficos/pecas.py}, \texttt{malhas.py} e \texttt{texturas.py}.
+\item Imagens do jogo provenientes da pasta \texttt{validacao}. Logo UFCIMG fornecido para a apresentação.\end{itemize}
+\note{Lucas: Os materiais das aulas estão junto do projeto. O repositório também permite conferir os parâmetros e reproduzir a execução.}
+\end{frame}
+\begin{frame}{Obrigado! Perguntas?}
+\centering{\Large Bruno Prado dos Santos\\[2mm]Lucas Cerqueira Portela}\par\bigskip Professor Raulivan Rodrigo da Silva\par UFCIMG $\cdot$ Computação Gráfica\par\bigskip\url{https://github.com/ByBrun0/Xadrez}
+\note{Bruno: Obrigado por acompanharem a apresentação. Podemos voltar ao código ou reproduzir no jogo qualquer recurso que tenha despertado uma pergunta.}
+\end{frame}
+\end{document}

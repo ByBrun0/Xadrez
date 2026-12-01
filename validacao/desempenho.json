@@ -8,22 +8,22 @@
   "referencia_anterior_ms": 77.57,
   "testes": {
     "normal": {
-      "media_ms": 18.36,
-      "fps": 54.5
+      "media_ms": 18.3,
+      "fps": 54.7
     },
     "baixa": {
-      "media_ms": 13.11,
-      "fps": 76.3
+      "media_ms": 11.89,
+      "fps": 84.1
     },
-    "captura_ms": 15.88,
-    "virada_ms": 8.24,
+    "captura_ms": 10.52,
+    "virada_ms": 7.01,
     "noite_normal": {
-      "media_ms": 18.1,
+      "media_ms": 18.12,
       "fps": 55.2
     },
     "noite_baixa": {
-      "media_ms": 11.91,
-      "fps": 84.0
+      "media_ms": 10.94,
+      "fps": 91.4
     }
   },
   "observacao": "Medição local sem limite de FPS. A conferência manual da janela ficou pendente."

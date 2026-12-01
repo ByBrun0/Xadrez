@@ -4,6 +4,7 @@ from . import regras
 class Partida:
     def __init__(self, posicao=None):
         self.posicao = posicao or regras.inicial()
+        self.posicao_inicial = self.posicao
         self.historico = []
         self.resultado = ""
         self.oferta = None

@@ -34,7 +34,7 @@ def executar():
         ui.cursor = (10, 100)
         for _ in range(80):
             ui.atualizar(.02)
-        for mapa in ("dia", "noite"):
+        for mapa in ("dia", "lanternas"):
             ui.mapa = mapa
             cena.desenhar(1100,800,ui,0)
             salvar_imagem(pasta/(mapa+".png"))
@@ -42,7 +42,7 @@ def executar():
         distancia = ui.camera.distancia
         ui.camera.inclinacao = ui.camera.alvo_inclinacao = 0.18
         ui.camera.distancia = ui.camera.alvo_distancia = 28
-        for mapa, arquivo in (("dia", "sol_mundo.png"), ("noite", "ceu_noturno.png")):
+        for mapa, arquivo in (("dia", "sol_mundo.png"), ("lanternas", "ceu_noturno.png")):
             ui.mapa = mapa
             cena.desenhar(1100,800,ui,0)
             salvar_imagem(pasta/arquivo)
@@ -145,9 +145,12 @@ def executar():
 
         # Exercita a entrada usada por main.py e os efeitos nos dois perfis.
         ui=Interface(janela,Camera(),apresentar=True)
+        cena.preparar_previas(ui)
         cena.desenhar(1100,800,ui,1)
         salvar_imagem(pasta/"tela_inicial.png")
-        ui.comando_tela("escolher_noite")
+        ui.comando_tela("galeria")
+        ui.comando_tela("galeria:lanternas")
+        ui.comando_tela("aplicar_mapa")
         ui.comando_tela("iniciar_damas")
         for _ in range(120):
             ui.atualizar(.02)
@@ -173,8 +176,28 @@ def executar():
         ui.sessao.partidas[0]=partida_resultado
         for _ in range(60):
             ui.atualizar(.02)
+        ui.encerrar_cinema()
         cena.desenhar(1100,800,ui,6)
         salvar_imagem(pasta/"resultado.png")
+        ui.comando_tela("revisar")
+        ui.revisao.ir(3)
+        ui.painel.abertura=1
+        cena.desenhar(1100,800,ui,6)
+        salvar_imagem(pasta/"revisao.png")
+        ui.alternar_revisao()
+        ui.sessao.reiniciar()
+        ui.sessao.partida.jogar(lance("e2","e4"))
+        ui.modo_oponente = "maquina"
+        ui.informacoes.tempo_aviso = 0
+        ui.chuva = True
+        ui.qualidade = "normal"
+        ui.camera.angulo = 3.6
+        ui.camera.inclinacao = ui.camera.alvo_inclinacao = 0.51
+        ui.camera.distancia = ui.camera.alvo_distancia = 25.5
+        ui.camera.foco[:] = 0
+        ui.painel.abertura = 0
+        cena.desenhar(1100,800,ui,7.5)
+        salvar_imagem(pasta/"praca_chuva.png")
         resultados["observacao"]="Medição local sem limite de FPS. A conferência manual da janela ficou pendente."
         (pasta/"desempenho.json").write_text(json.dumps(resultados,indent=2,ensure_ascii=False),encoding="utf-8")
         print(json.dumps(resultados,indent=2,ensure_ascii=False))

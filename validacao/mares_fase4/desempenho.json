@@ -1,0 +1,29 @@
+{
+  "gpu": "Intel(R) UHD Graphics",
+  "resolucao": [
+    1100,
+    800
+  ],
+  "fps": {
+    "baixa": 57.3,
+    "normal": 61.2,
+    "alta": 69.0
+  },
+  "amostras": {
+    "baixa": [
+      51.6,
+      73.3,
+      57.3
+    ],
+    "normal": [
+      51.5,
+      70.3,
+      61.2
+    ],
+    "alta": [
+      69.0,
+      72.1,
+      64.1
+    ]
+  }
+}
