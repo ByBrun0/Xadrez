@@ -4,7 +4,7 @@ import math
 import numpy as np
 from PIL import Image, ImageDraw
 
-from configuracao import TOPO_MESA, BRONZE
+from jogo.configuracao import TOPO_MESA, BRONZE
 from .malhas import Malha, caixa, chanfrada, escala, esfera, revolucao, rotacao, translacao
 from .modificadores import banco_curvo
 from .mapas import MAPAS, LANTERNAS_MESA, TERRENOS, ILHAS_JARDIM

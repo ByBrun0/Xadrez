@@ -7,8 +7,8 @@ from OpenGL.GL import *
 from graficos.camera import Camera
 from graficos.cena import Cena
 from graficos.fotografia import salvar_foto
-from interface import Interface
-from salvamento import ARQUIVO
+from jogo.interface import Interface
+from jogo.salvamento import ARQUIVO
 
 
 def criar_janela(visivel=True):

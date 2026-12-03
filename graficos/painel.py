@@ -1,8 +1,8 @@
 """Menu lateral desenhado com Pillow e enviado como textura só quando muda."""
 from PIL import Image, ImageDraw
 
-from configuracao import PAINEL_LARGURA
-from revisao import descrever
+from jogo.configuracao import PAINEL_LARGURA
+from jogo.revisao import descrever
 from .escala_ui import DesenhoEscalado
 from .estilo_ui import BORDA, OURO, SUPERFICIE, SUAVE, TEXTO
 from .estilo_ui import controle, fonte, linhas
@@ -231,9 +231,8 @@ class Painel:
 
         if self.aba == "praca":
             self._botao(desenho, "galeria", "Galeria de ambientes", 378, livre)
-            tempo = "Chuva ligada" if chuva else "Chuva desligada"
-            if interface.mapa=="deserto":
-                tempo = "Areia ligada" if chuva else "Areia desligada"
+            from .mapas import CLIMA
+            tempo = CLIMA[interface.mapa]+(" · sim" if chuva else " · não")
             self._botao(desenho, "chuva", tempo, 419, disponivel, largura=109, tamanho=12)
             self._botao(desenho, "qualidade", "Qual. "+interface.qualidade.capitalize(), 419,
                         disponivel, x=143, largura=109, tamanho=12)
@@ -276,7 +275,7 @@ class Painel:
             mensagem = "Xeque. Proteja seu rei."
         if interface.ajuda and not interface.confirmacao:
             avisos = ("V vira · C contempla · L revê", "Setas e Enter jogam · F12 fotografa",
-                      "B chuva · Q qualidade", "Botão direito gira · roda aproxima")
+                      "B clima · Q qualidade", "Botão direito gira · roda aproxima")
         else:
             avisos = linhas(mensagem, fonte(13), 228, limite=4)
         for i, linha in enumerate(avisos):

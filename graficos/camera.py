@@ -2,7 +2,7 @@ import math
 
 import numpy as np
 
-from animacao import suave
+from jogo.animacao import suave
 from .colisao_camera import bloqueado
 from .escala_mundo import metros
 

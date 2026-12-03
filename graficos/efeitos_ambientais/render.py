@@ -19,7 +19,7 @@ class GPUEfeitos(Renderizador):
         cab="#version 330 core\n"+"".join(f"#define {k.upper()} {i}\n" for k,i in IDS.items())
         self.fx=compileProgram(compileShader(cab+(pasta/"efeito.vert").read_text(),GL_VERTEX_SHADER),
                                compileShader(cab+(pasta/"efeito.frag").read_text(),GL_FRAGMENT_SHADER))
-        self.u={k:glGetUniformLocation(self.fx,k) for k in ("vp","modelo","direita","cima","olho","tipo","tempo","seed","camada","passos","ruido","distanciaNevoa")}
+        self.u={k:glGetUniformLocation(self.fx,k) for k in ("vp","modelo","direita","cima","olho","tipo","tempo","seed","camada","passos","ruido","distanciaNevoa","destacar")}
         self.ruido=glGenTextures(1)
         self.texturas.append(self.ruido)
         glBindTexture(GL_TEXTURE_3D,self.ruido)
@@ -64,7 +64,7 @@ class GPUEfeitos(Renderizador):
             glCullFace(GL_BACK)
             glDisable(GL_CULL_FACE)
 
-    def exibir(self,projecao,vista,tempo,matriz=None,distancia_nevoa=0.):
+    def exibir(self,projecao,vista,tempo,matriz=None,distancia_nevoa=0.,destacar=False):
         matriz=self.identidade if matriz is None else matriz
         olho=-vista[:3,:3].T@vista[:3,3]
         glUseProgram(self.fx)
@@ -73,6 +73,7 @@ class GPUEfeitos(Renderizador):
         glUniform3f(self.u["olho"],*np.linalg.solve(matriz,np.append(olho,1))[:3])
         glUniform3f(self.u["direita"],*vista[0,:3])
         glUniform3f(self.u["cima"],*vista[1,:3])
+        glUniform1i(self.u["destacar"],destacar)
         glUniform1i(self.u["tipo"],IDS[self.modelo.tipo])
         glUniform1i(self.u["passos"],22 if self.lod else 46)
         glUniform1f(self.u["tempo"],tempo)

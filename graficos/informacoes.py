@@ -1,7 +1,7 @@
 """Faixa permanente da partida e aviso animado de mudança de turno."""
 from PIL import ImageDraw
 
-from animacao import suave
+from jogo.animacao import suave
 from .estilo_ui import BORDA, OURO, SUAVE, TEXTO, fonte, fundo, linhas
 from .painel import dimensoes
 

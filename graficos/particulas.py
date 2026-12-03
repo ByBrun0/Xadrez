@@ -15,7 +15,7 @@ from OpenGL.GL import (
 )
 from OpenGL.GL.shaders import compileProgram, compileShader
 
-from configuracao import BRONZE
+from jogo.configuracao import BRONZE
 from .malhas import Malha, revolucao, translacao
 from .escala_mundo import METROS_POR_UNIDADE,matrizes_em_metros
 

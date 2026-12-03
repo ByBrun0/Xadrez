@@ -2,7 +2,7 @@
 import math
 import numpy as np
 
-from configuracao import BRONZE
+from jogo.configuracao import BRONZE
 from .malhas import Malha, revolucao, esfera, translacao, rotacao, escala, superficie_parametrica
 from .modificadores import bloco_arredondado
 
@@ -40,13 +40,16 @@ def suavizar(perfil):
     return pontos + [perfil[-1]]
 
 
-def cavalo(segmentos):
-    # Centro do pescoço por Bézier cúbica, conforme os pesos da aula 22.
-    controles = np.array(((0.38,-0.05), (0.68,-0.24), (1.05,-0.20), (1.24,0.03)))
+CONTROLES_PESCOCO = np.array(((0.38,-0.05), (0.68,-0.24), (1.05,-0.20), (1.24,0.03)))
 
+def centro_pescoco(u):
+    pesos = np.array(((1-u)**3, 3*u*(1-u)**2, 3*u*u*(1-u), u**3))
+    return pesos @ CONTROLES_PESCOCO
+
+
+def cavalo(segmentos):
     def pescoco(u,v):
-        pesos = np.array(((1-u)**3, 3*u*(1-u)**2, 3*u*u*(1-u), u**3))
-        y,z = pesos @ controles
+        y,z = centro_pescoco(u)
         angulo = math.tau*v
         largura = 0.18 - 0.065*u
         profundidade = 0.23 - 0.09*u

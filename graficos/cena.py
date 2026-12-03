@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image
 from OpenGL.GL import *
 
-from configuracao import PLANO, CENTRO_TABULEIRO, BRONZE, perfil_qualidade, nome_qualidade
+from jogo.configuracao import PLANO, CENTRO_TABULEIRO, BRONZE, perfil_qualidade, nome_qualidade
 from . import cenario, tabuleiro
 from .modelos_colecoes import modelos as modelos_colecao
 from .malhas import Malha, revolucao, esfera, translacao, rotacao, escala
@@ -21,6 +21,7 @@ from .agua import Agua
 from .cenarios_fantasticos import CenariosFantasticos
 from .colecoes import COLECOES
 from .horizontes import Horizontes
+from .figuras_tour import FigurasTour
 from .fase_quatro import Ambiente
 from .mapas_aridos import MapaArido
 from .floresta import Floresta
@@ -36,12 +37,14 @@ MATERIAIS_CENARIO = {"pedra": PEDRA, "piso": PEDRA, "bacias": PEDRA,
 class Cena:
     def __init__(self):
         self.gpu=Renderizador()
+        self.figuras_tour=FigurasTour(self.gpu)
         self.agua=Agua(self.gpu)
         self.fantasticos = CenariosFantasticos(self.gpu)
         self.horizontes = Horizontes(self.gpu)
         self.efeitos_cinema = EfeitosCinema(self.gpu)
         self.pos = PosProcessamento()
         self.colecao = "madeira"
+        self.tom_pecas = (1.,1.,1.)
         self.particulas = ParticulasPraca()
         self.qualidade=None
         self.grupos={}
@@ -130,7 +133,7 @@ class Cena:
             return
         base = self.matriz_peca(p,x,y,z,tamanho,tombo,damas)
         modelo=self.modelos[self.qualidade,self.colecao][int(damas)][p]
-        self.gpu.desenhar(modelo,base,material=COLECOES[self.colecao][3],emissao=emissao)
+        self.gpu.desenhar(modelo,base,cor=self.tom_pecas,material=COLECOES[self.colecao][3],emissao=emissao)
 
     def desenhar_posicao(self,instancias,damas,animada):
         grupos = defaultdict(list)
@@ -162,12 +165,16 @@ class Cena:
                     else:
                         self.gpu.atualizar_lote(lote,matrizes)
                     self.lotes_pecas[chave] = lote,posicoes
-                self.gpu.desenhar(lote,material=material,quantidade=len(posicoes))
+                self.gpu.desenhar(lote,cor=self.tom_pecas,material=material,quantidade=len(posicoes))
 
     def desenhar(self,largura,altura,interface,tempo,somente_cena=False):
         janela_x,janela_y=glfw_window_size(interface.janela)
         cena_logica,_=dimensoes(janela_x)
         cena_x=round(largura*cena_logica/janela_x)
+        tour=interface.tour
+        if tour:
+            cena_x=round(largura*.66)
+            tempo=tour.tempo
         s=interface.sessao
         cinema = interface.cinema
         if cinema:
@@ -177,6 +184,7 @@ class Cena:
         self.definir_qualidade(interface.qualidade)
         perfil=perfil_qualidade(interface.qualidade)
         self.colecao = interface.colecao
+        self.tom_pecas = interface.editor_cor.tons.get(self.colecao,(1.,1.,1.))
         if (self.qualidade,self.colecao) not in self.modelos:
             self.preparar_colecao(self.qualidade,self.colecao,perfil.segmentos_pecas)
         pulsacao=1+0.035*math.sin(tempo*0.8) if perfil.pulsacao_luzes else 1
@@ -189,12 +197,21 @@ class Cena:
         glDisable(GL_DEPTH_TEST)
         self.gpu.iniciar(np.eye(4),np.eye(4))
         tema = interface.mapa_visual
+        chuva_real=interface.chuva and tema in ("dia","floresta")
         mapa = MAPAS[tema]
         fantasia = tema != "dia"
         baixa = self.qualidade == "baixa"
         efeito = not interface.comparacao
         limite = metros(perfil.distancia_m)
         projecao,vista = camera.matrizes(cena_x/altura,PLANO,limite)
+        if tour and tour.indice==5 and tour.etapa:
+            # Mesmo campo vertical no plano focal, sem divisão pela profundidade.
+            orto=np.eye(4)
+            orto[0,0]=projecao[0,0]/camera.distancia
+            orto[1,1]=projecao[1,1]/camera.distancia
+            orto[2,2]=-2/(limite-.1)
+            orto[2,3]=-(limite+.1)/(limite-.1)
+            projecao=orto
         if tema=="dia":
             if self.praca is None:
                 self.praca=Praca()
@@ -202,14 +219,14 @@ class Cena:
             self.praca.fundo(projecao,vista,mapa,sol,postes,tempo if efeito else 0.,interface.chuva)
             self.gpu.textura_ativa=None
         else:
-            ceu_chuva = ((1.,.84,.63) if tema=="deserto" else TOM_CHUVA) if interface.chuva else (1,1,1)
+            ceu_chuva = TOM_CHUVA if chuva_real else (1,1,1)
             self.gpu.desenhar(self.quad,translacao(-1,-1,0)@escala(2,2,1),
                               cor=ceu_chuva,textura=self.ceus[tema],luz=False)
         glEnable(GL_DEPTH_TEST)
         self.gpu.iniciar(projecao,vista,mundo=True)
-        self.gpu.configurar_mapa(mapa,perfil,altura,pulsacao*(postes if tema=="dia" else 1.),chuva=interface.chuva,
+        self.gpu.configurar_mapa(mapa,perfil,altura,pulsacao*(postes if tema=="dia" else 1.),chuva=chuva_real,
                                  efeito=efeito or tema!="lanternas")
-        if fantasia and not interface.chuva:
+        if fantasia and not chuva_real:
             astro = np.asarray(mapa.astro)
             if tema != "orbitas":
                 # Um astro distante acompanha a translação do observador.
@@ -250,7 +267,7 @@ class Cena:
                              luz=nome!="lampadas",
                              material=MATERIAIS_CENARIO.get(nome,FOSCO))
         proteger_tabuleiro = tema in ("floresta","deserto","ventos") and camera.livre is None and np.linalg.norm(camera.foco)<1.
-        self.bosque.desenhar(tema,projecao,vista,tempo,(1.65 if interface.chuva else 1.) if efeito else 0.,proteger_tabuleiro)
+        self.bosque.desenhar(tema,projecao,vista,tempo,(1.65 if chuva_real else 1.) if efeito else 0.,proteger_tabuleiro)
         quantidade = (8 if baixa else 14) if tema=="ventos" else (0 if fantasia else perfil.folhas)
         for matriz in folhas_em_movimento(tempo, quantidade if efeito else 0, tema=="ventos"):
             self.gpu.desenhar(self.folha,matriz,(.87,.62,.19) if tema=="ventos" else (.63,.38,.13))
@@ -274,22 +291,22 @@ class Cena:
                     self.ambientes_quatro[tema]=Ambiente(self.gpu,tema)
                 ambiente=self.ambientes_quatro[tema]
                 instante=tempo if efeito else 0.
-                ambiente.desenhar(projecao,vista,instante,baixa)
+                ambiente.desenhar(projecao,vista,instante,baixa,interface.chuva)
                 self.gpu.iniciar(projecao,vista,mundo=True)
                 self.gpu.textura_ativa=None
             if tema=="mares":
-                self.agua.desenhar_lago(tempo,baixa,efeito)
+                self.agua.desenhar_lago(tempo,baixa,efeito,interface.chuva)
             elif tema=="lanternas":
                 self.agua.desenhar_festival(tempo,baixa,efeito)
             if tema in ("mares","lanternas","ventos"):
-                ambiente.atmosfera(projecao,vista,instante,baixa)
+                ambiente.atmosfera(projecao,vista,instante,baixa,interface.chuva)
                 self.gpu.iniciar(projecao,vista,mundo=True)
                 self.gpu.textura_ativa=None
         else:
             self.agua.desenhar(tempo, mapa.noite, baixa)
             if efeito:
                 self.praca.vida(projecao,vista,tempo,baixa,0.,postes)
-            self.praca.fontes(projecao,vista,tempo if efeito else 0.,baixa)
+            self.praca.fontes(projecao,vista,tempo if efeito else 0.,baixa,bool(tour and tour.indice==9))
             self.gpu.iniciar(projecao,vista,mundo=True)
             self.gpu.textura_ativa=None
         virada=s.virada
@@ -361,7 +378,12 @@ class Cena:
                                  (.30,.91,1),luz=False)
             if s.selecao is not None and not (fotografia or cinema):
                 x,z=tabuleiro.centro(s.passos[-1] if s.passos else s.selecao)
-                self.gpu.desenhar(self.anel,translacao(x,PLANO+0.012,z),(0.94,0.73,0.29),luz=False)
+                alfa=interface.editor_cor.alfa
+                if alfa>0:
+                    glEnable(GL_BLEND)
+                    glBlendFunc(GL_SRC_ALPHA,GL_ONE_MINUS_SRC_ALPHA)
+                    self.gpu.desenhar(self.anel,translacao(x,PLANO+0.012,z),(0.94,0.73,0.29),luz=False,opacidade=alfa)
+                    glDisable(GL_BLEND)
             lance = interface.ultimo_lance
             if lance and not s.animacao and not (fotografia or cinema):
                 x,z = tabuleiro.centro(lance.origem)
@@ -381,6 +403,8 @@ class Cena:
                 self.gpu.desenhar(self.anel,translacao(x,PLANO+0.022,z)@escala(tamanho),
                                  (0.96,0.66,0.24),luz=False)
         if not virada:
+            if tour and tour.indice in (2,3,4,5,6,7,8):
+                instancias = [("P",0,0,0,1.5,0)] if tour.indice==7 else []
             instancias = tuple(instancias)
             if efeito or tema!="lanternas":
                 olho = -vista[:3,:3].T@vista[:3,3]
@@ -390,13 +414,16 @@ class Cena:
                 if tema == "dia" and efeito and amostras:
                     # A direção solar muda devagar. Reutiliza a projeção entre atualizações.
                     mapa_sombra = ciclo(MAPAS[tema], 2 * int(tempo / 2))[0]
-                self.sombras.desenhar(instancias,bool(lado),mapa_sombra,amostras,interface.chuva)
-        self.desenhar_posicao(instancias,bool(lado),s.animacao is not None)
+                self.sombras.desenhar(instancias,bool(lado),mapa_sombra,amostras,chuva_real)
+        if not tour or tour.indice!=7:
+            self.desenhar_posicao(instancias,bool(lado),s.animacao is not None)
+        if tour:
+            self.figuras_tour.desenhar(self,tour,interface)
 
         if cinema:
             self.efeitos_cinema.desenhar(cinema,baixa)
         self.particulas.desenhar(projecao,vista,tempo,noite=mapa.noite,
-                                  baixa=baixa,chuva=interface.chuva and tema!="deserto", fontes=False)
+                                  baixa=baixa,chuva=chuva_real, fontes=False)
         if processamento:
             foco = camera.distancia if camera.livre is None else metros(6)
             self.pos.compor(perfil.brilho,perfil.profundidade_campo,foco,limite)
@@ -527,12 +554,15 @@ class Cena:
         cam.foco = np.array((0.,.50,0.))
         projecao,vista = cam.matrizes(largura/altura,PLANO)
         anterior = self.colecao
+        tom_anterior = self.tom_pecas
+        self.tom_pecas = (1.,1.,1.)
         perfil = perfil_qualidade(self.qualidade)
         try:
             for colecao in COLECOES:
                 self.colecao = colecao
                 if (self.qualidade,colecao) not in self.modelos:
                     self.preparar_colecao(self.qualidade,colecao,perfil.segmentos_pecas)
+                glViewport(0,0,largura,altura)
                 glClearColor(.072,.123,.108,1.)
                 glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT)
                 self.gpu.iniciar(projecao,vista,mundo=True)
@@ -543,8 +573,18 @@ class Cena:
                 mini = Image.frombytes("RGBA",(largura,altura),pixels).transpose(
                     Image.Transpose.FLIP_TOP_BOTTOM).convert("RGB")
                 interface.telas.previas_pecas[colecao] = mini.resize((196,50),Image.Resampling.LANCZOS)
+                glViewport(0,0,260,260)
+                glClearColor(0,0,0,0)
+                glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT)
+                cam.foco[1]=.72
+                cam.distancia=2.55
+                self.gpu.iniciar(*cam.matrizes(1,PLANO),mundo=True)
+                self.desenhar_peca("R",0,0,0)
+                pixels=glReadPixels(0,0,260,260,GL_RGBA,GL_UNSIGNED_BYTE)
+                interface.telas.retratos[colecao]=Image.frombytes("RGBA",(260,260),pixels).transpose(Image.Transpose.FLIP_TOP_BOTTOM)
         finally:
             self.colecao = anterior
+            self.tom_pecas = tom_anterior
             glClearColor(0,0,0,1)
         interface.telas.chave = None
 

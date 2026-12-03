@@ -5,6 +5,7 @@ layout(location=3) in vec3 pigmento;
 uniform mat4 vp,modelo;
 uniform vec3 direita,cima;
 uniform int tipo,camada;
+uniform bool destacar;
 uniform float tempo,seed;
 out vec3 p,n,cor;
 out vec2 st;
@@ -111,6 +112,7 @@ void main(){
             tamanho=vec2(.019+.039*pow(.5+.5*cos(tempo*2.5+r.x*17.),3.));
             cor=mix(vec3(.06,.89,.64),vec3(.20,.60,1.),r.y);
         }
+        if(destacar && gl_InstanceID==0){cor=vec3(1.,.62,.04);tamanho*=3.;}
         idade=f;st=pos.xy;p=centro;
         if(impacto==1){
             gl_Position=vp*modelo*vec4(centro+vec3(pos.x,0,pos.y)*tamanho.x,1);

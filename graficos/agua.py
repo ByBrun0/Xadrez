@@ -26,9 +26,9 @@ class Agua:
         for modelo in self.modelos:
             self.gpu.desenhar(self.discos[baixa], modelo, cor, luz=False, ondas=ondas)
 
-    def desenhar_lago(self, tempo, baixa, efeito):
-        matriz = translacao(0,-1.03,0)@escala(59,16,59)
-        ondas = (tempo*.64, float(not baixa), 2.) if self.animada and efeito else None
+    def desenhar_lago(self, tempo, baixa, efeito, ressaca=False):
+        matriz = translacao(0,-1.03,0)@escala(59,27 if ressaca else 16,59)
+        ondas = (tempo*(.92 if ressaca else .64), float(not baixa), 2.) if self.animada and efeito else None
         if ondas is not None:
             glEnable(GL_BLEND)
             glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA)

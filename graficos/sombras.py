@@ -7,7 +7,7 @@ from OpenGL.GL import (
     glStencilMask, glStencilOp,
 )
 
-from configuracao import PLANO
+from jogo.configuracao import PLANO
 from .malhas import Malha, revolucao, rotacao
 from .mapas import LANTERNAS_MESA
 

@@ -1,5 +1,5 @@
 """Paletas de peças compartilhadas pelo renderizador e pela galeria."""
-from configuracao import BRONZE, CORES_PECAS
+from jogo.configuracao import BRONZE, CORES_PECAS
 from .materiais import MADEIRA, BRONZE_POLIDO
 
 COLECOES = {

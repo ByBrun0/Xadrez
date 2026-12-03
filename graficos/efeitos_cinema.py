@@ -5,7 +5,7 @@ from random import Random
 from OpenGL.GL import (GL_BLEND, GL_FALSE, GL_ONE, GL_SRC_ALPHA, GL_TRUE, glBlendFunc,
                        glDepthMask, glDisable, glEnable)
 
-from cinematica import ROTEIRO
+from jogo.cinematica import ROTEIRO
 from .escala_mundo import FAROIS,ESCALA_FAROL
 from .malhas import Malha, escala, esfera, revolucao, rotacao, translacao
 

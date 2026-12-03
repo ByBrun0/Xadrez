@@ -120,12 +120,12 @@ class Praca:
             self.fauna.atualizar_lote(recurso,matrizes)
             self.fauna.exibir(recurso,len(matrizes),p@v,animal.modo,t,1.,False,1.-.45*postes)
 
-    def fontes(self,p,v,t,baixa):
+    def fontes(self,p,v,t,baixa,destacar=False):
         if baixa!=self.detalhe:
             self.agua.selecionar("jato_baixo",17,baixa)
             self.detalhe=baixa
         for i,(x,z) in enumerate(CENTROS_FONTES):
-            self.agua.exibir(p,v,t+i*.71,translacao(x,.69+1.80,z)@escala(1.8,2.5,1.8))
+            self.agua.exibir(p,v,t+i*.71,translacao(x,.69+1.80,z)@escala(1.8,2.5,1.8),destacar=destacar and i==0)
 
     def liberar(self):
         self.agua.liberar()

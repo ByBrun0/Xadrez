@@ -39,7 +39,7 @@ def plantio(tema):
 
 def cobre_tabuleiro(centros, alturas, olho):
     # Testa a linha entre o olho e o centro do tabuleiro no espaço do mundo.
-    from configuracao import PLANO
+    from jogo.configuracao import PLANO
     alvo = np.array((0.,PLANO,0.))
     linha = olho-alvo
     t = (centros-alvo)@linha/max(linha@linha,1e-6)

@@ -115,7 +115,7 @@ Veja o checklist e a [auditoria da Fase 1](FASE_1.md).
 
 **Q** e o botão **Qualidade** percorrem Normal, Baixa e Alta. Normal é o
 perfil padrão. Alta acrescenta detalhes distantes e mais segmentos nos
-astros e peças. Os parâmetros ficam juntos em `configuracao.py`.
+astros e peças. Os parâmetros ficam juntos em `jogo/configuracao.py`.
 
 | Parte | Normal | Baixa |
 |---|---|---|
@@ -156,7 +156,7 @@ carregados no primeiro uso e permanecem disponíveis até fechar a janela.
 | G | Liga ou desliga o giro automático por turno |
 | Q | Percorre os perfis Normal, Baixa e Alta |
 | F9 | Abre ou fecha a câmera livre na partida, Contemplação e Fotografia |
-| B | Alterna a chuva |
+| B | Alterna o efeito do mapa: chuva na Praça e na Jungle, areia no Deserto, poeira no Faroeste, ressaca no Templo, folhas no Jardim, lanternas no Salão e meteoros no Observatório |
 | O na tela inicial | Alterna Dupla local e Máquina |
 | L | Entra ou sai da revisão de lances |
 | Setas, Home e End em revisão | Navegam pelo histórico |
@@ -180,14 +180,14 @@ turno, resultado, ofertas, avisos e contagem de peças capturadas.
 | Módulo | Responsabilidade |
 |---|---|
 | `main.py` | Janela, laço principal e ciclo de vida dos recursos |
-| `configuracao.py` | Dimensões, cores, tempos e níveis de qualidade |
-| `sessao.py` | Duas partidas preservadas, seleção e coordenação de animações |
-| `interface.py` | Eventos de mouse, teclado, confirmação e comandos |
-| `interacao.py` | Limiar do arraste, peça suspensa e retorno visual |
-| `apresentacao.py` | Câmera de entrada, contemplação e encerramento |
-| `adversario.py` e `turno_maquina.py` | Busca de lances e coordenação da resposta em segundo plano |
-| `revisao.py` | Posições e trajetórias reconstruídas pelo histórico |
-| `animacao.py` | Trajetórias de peças, capturas, promoção e virada |
+| `jogo/configuracao.py` | Dimensões, cores, tempos e níveis de qualidade |
+| `jogo/sessao.py` | Duas partidas preservadas, seleção e coordenação de animações |
+| `jogo/interface.py` | Eventos de mouse, teclado, confirmação e comandos |
+| `jogo/interacao.py` | Limiar do arraste, peça suspensa e retorno visual |
+| `jogo/apresentacao.py` | Câmera de entrada, contemplação e encerramento |
+| `jogo/adversario.py` e `jogo/turno_maquina.py` | Busca de lances e coordenação da resposta em segundo plano |
+| `jogo/revisao.py` | Posições e trajetórias reconstruídas pelo histórico |
+| `jogo/animacao.py` | Trajetórias de peças, capturas, promoção e virada |
 | `xadrez/` | Regras e estado do xadrez |
 | `damas/` | Regras e estado das damas brasileiras |
 | `graficos/camera.py` | Órbita, zoom, projeção e raio de seleção |
@@ -338,8 +338,7 @@ a 16,67 ms por quadro. Os valores descrevem esta medição local.
 
 ## A Bússola dos Oito Mundos
 
-O menu inicial oferece **Rever introdução**. Na primeira execução desta
-versão, a abertura mostra os oito mapas em 44 segundos. **Esc**, **Enter**
+O menu inicial oferece **Rever introdução**. A cada inicialização, com a introdução automática ligada, a abertura mostra os oito mapas em 44 segundos. **Esc**, **Enter**
 ou **Pular** voltam ao menu. Em **Preferências de cinemática**, é possível
 desligar a abertura automática ou seu som. As
 preferências ficam em `cinema.json` na mesma pasta das partidas.
@@ -372,13 +371,13 @@ duas faces. A Galeria exibe miniaturas renderizadas com as malhas 3D do jogo.
   seguem a Aula 27. A transparência aproxima a leitura do recife.
   Os halos e partículas de final somam luz usando mistura alfa
   em `graficos/agua.py` e `graficos/efeitos_cinema.py`.
-- **Linha do tempo e áudio.** `cinematica.py` usa câmera e interpolação
-  das Aulas 18–21. `audio_cinema.py` sintetiza WAV com NumPy e reproduz
+- **Linha do tempo e áudio.** `jogo/cinematica.py` usa câmera e interpolação
+  das Aulas 18–21. `jogo/audio_cinema.py` sintetiza WAV com NumPy e reproduz
   assincronamente com `winsound` no Windows. Os clipes visuais continuam
   disponíveis em ambientes sem essa API.
 
 Para reproduzir as medições e montar pranchas, execute
-`python verificar_cinematica.py pasta-de-saida --quadros 16`. O relatório
+`python -m verificadores.verificar_cinematica pasta-de-saida --quadros 16`. O relatório
 JSON inclui mediana, percentil 95 e FPS equivalente por mapa, perfil,
 coleção e jogo, além dos trechos da abertura.
 
@@ -473,14 +472,14 @@ e [texto de competição autorizado pela confederação, artigos 97–104](https
 ## Verificação
 
 ```powershell
-python -B test_xadrez.py
-python -B test_damas.py
-python -B test_interface.py
-python -B test_ambientes.py
-python -B test_arraste.py
-python -B test_apresentacao.py
-python -B test_adversario.py
-python -B test_modo_maquina.py
+python -B -m testes.test_xadrez
+python -B -m testes.test_damas
+python -B -m testes.test_interface
+python -B -m testes.test_ambientes
+python -B -m testes.test_arraste
+python -B -m testes.test_apresentacao
+python -B -m testes.test_adversario
+python -B -m testes.test_modo_maquina
 ```
 
 Os dois primeiros testes verificam regras e sessão. O terceiro abre uma
@@ -503,7 +502,7 @@ reinício e partículas em Dia e Noite nos dois níveis gráficos.
 Para reproduzir as medições e gerar imagens das faces, virada, menu e mapas:
 
 ```powershell
-python -B verificar_visual.py
+python -B -m verificadores.verificar_visual
 ```
 
 Os resultados ficam em `validacao/`. A medição usa janela oculta em 1100×800,
@@ -526,3 +525,30 @@ A validação visual foi feita com imagens renderizadas pelo jogo e os
 comandos foram exercitados pelos callbacks. A checagem manual pelo controle
 do computador ficou pendente porque a ferramenta retornou imagens de outro
 aplicativo ao capturar a janela do jogo.
+
+## Organização do código
+
+Execute os comandos a partir da raiz. O ponto de entrada é `python main.py`.
+
+| Pasta | Conteúdo |
+|---|---|
+| `jogo/` | Sessão, interação, menus, animações, persistência e adversário |
+| `xadrez/` e `damas/` | Regras das duas faces |
+| `graficos/` | Câmera, modelos, cenas e renderização |
+| `galerias/` | Visualizadores independentes, por exemplo `python -m galerias.galeria_fauna` |
+| `testes/` | Testes executáveis, por exemplo `python -B -m testes.test_xadrez` |
+| `verificadores/` | Capturas e medições, por exemplo `python -B -m verificadores.verificar_visual` |
+
+## Apresentar o trabalho
+
+No menu inicial, **Apresentar o trabalho** abre treze cenas interativas em uma sessão temporária.
+As setas percorrem os slides, Espaço executa a ação principal, Enter aciona o controle complementar,
+R reinicia a cena e Esc retorna ao menu. Os botões inferiores também funcionam com o mouse.
+Na conclusão, as teclas de 1 a 9 reabrem a demonstração correspondente.
+
+O roteiro parte da mesa reversível e do lance e2–e4. No cavalo, é possível destacar um triângulo,
+abrir a malha e acompanhar o traçado da curva de Bézier. No peão, o perfil gera anéis e uma
+superfície de revolução. As cenas seguintes demonstram escala, projeção perspectiva e ortográfica,
+edição de cores, direção da sombra e brilho do material. O percurso termina com as partículas
+do chafariz, as ondas do oceano e o voo da nave pela reta de Bresenham. Nas cenas do peão e do cavalo,
+arraste a peça entre as casas indicadas. As preferências e os lances do tour duram apenas a demonstração.

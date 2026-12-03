@@ -1,7 +1,7 @@
 """Movimentos decorativos por funções paramétricas, aulas 20–22 e BEND da 24."""
 import math
 
-from animacao import suave
+from jogo.animacao import suave
 from .malhas import translacao, rotacao, escala
 from .mapas import ILHAS_JARDIM
 from .escala_mundo import ARVORES_PRACA, TREE_SCALE, metros

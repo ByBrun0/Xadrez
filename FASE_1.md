@@ -8,7 +8,7 @@ pelas duas faces do tabuleiro.
 
 | Item | Resultado | Evidência |
 | --- | --- | --- |
-| Câmera livre | F9 em Fotografia e Contemplação. Deslocamento WASD, subida com Espaço, descida com Shift esquerdo e rotação de 360°. A inclinação chega perto do zênite e do solo. O movimento usa suavização e volumes de colisão aproximados. | Prancha `camera-livre.jpg` e testes de movimento, colisão e restauração em `test_fase1.py`. |
+| Câmera livre | F9 em Fotografia e Contemplação. Deslocamento WASD, subida com Espaço, descida com Shift esquerdo e rotação de 360°. A inclinação chega perto do zênite e do solo. O movimento usa suavização e volumes de colisão aproximados. | Prancha `camera-livre.jpg` e testes de movimento, colisão e restauração em `testes/test_fase1.py`. |
 | Escala | A superfície da mesa corresponde a 0,80 m. A projeção 3D converte o mundo para metros. O tabuleiro, os cliques e as regras mantêm as coordenadas locais existentes. | Pranchas `antes-*.jpg` e `depois-*.jpg`, oito direções de órbita por mapa e teste de equivalência da projeção. |
 | Qualidade | Os marcos distantes usam o mesmo posicionamento determinístico em todos os perfis. Alteram-se a malha, o alcance e os efeitos. A distribuição rejeita interseções entre volumes gerados e respeita áreas reservadas. | `deserto-tres-perfis.jpg`, na ordem Baixa, Normal e Alta, e teste das distâncias mínimas dos marcos. |
 

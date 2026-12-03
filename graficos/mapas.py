@@ -18,6 +18,9 @@ class Mapa:
     vista: tuple = (3.69, .48, 28, (0, 0, 0))
 
 
+CLIMA = {"dia":"Chuva","floresta":"Chuva","deserto":"Areia","faroeste":"Poeira",
+         "mares":"Ressaca","ventos":"Folhas","lanternas":"Festival","orbitas":"Meteoros"}
+
 MAPAS = {
     "dia": Mapa(
         "Praça diurna", (92, 157, 207), (211, 229, 233),

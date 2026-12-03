@@ -76,6 +76,11 @@ class MapaArido:
         self.textura_sombra=gpu.textura(Image.fromarray(tex))
         self.relevo=Malha()
         if tema=="faroeste":
+            placa=Malha()
+            placa.juntar(caixa(.18,2.4,.18),translacao(0,1.2,0),(.34,.18,.08))
+            placa.juntar(caixa(2,.78,.15),translacao(0,2,.04),(.78,.52,.24))
+            placa.juntar(caixa(1.55,.12,.17),translacao(0,2,.06),(.35,.16,.07))
+            self.placa=gpu.malha(placa)
             self.faroeste()
         else:
             self.deserto()
@@ -289,6 +294,9 @@ class MapaArido:
             self.gpu.desenhar(recurso,base@rotacao(55*sin(t*.68)+16*sin(t*1.2),eixo))
         animais_visiveis=True
         if self.tema=="faroeste":
+            vento=np.eye(4)
+            vento[0,1]=.23*sin(t*1.3)
+            self.gpu.desenhar(self.placa,translacao(9,0,-9)@vento)
             z=trem_z(t)
             for i,recurso in enumerate(self.trem):
                 self.gpu.desenhar(recurso,translacao(TRILHO_X,-.33,z-i*8.0)@escala(4.2))
@@ -324,6 +332,9 @@ class MapaArido:
             # Percurso aberto na rua transversal, a leste da ferrovia.
             x=12*sin(.35*t)
             self.efeito("tumbleweed",p,v,t,translacao(x,1.28,-14)@rotacao(-x*44,"z")@escala(2.2),baixa)
+            if chuva:
+                for px,pz in ((-12,3),(12,-9),(5,16)):
+                    self.efeito("poeira",p,v,t+pz,translacao(px,1.4,pz)@escala(6,3,4),baixa)
             self.efeito("poeira",p,v,t,translacao(x-1.2,.72,-14)@escala(2.5,1.6,1.5),baixa)
         else:
             self.efeito("lago",p,v,t,translacao(-16,.19,-5.4)@escala(6.5,.9,8),baixa)

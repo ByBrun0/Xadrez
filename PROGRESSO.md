@@ -23,7 +23,7 @@
 
 As Aulas 14–20 fundamentam as transformações de câmera e modelo, a Aula 25 fundamenta as partículas e a Aula 27 fundamenta as ondas. Os animais compartilham malhas animadas na GPU. Os feixes, a névoa e os astros usam amostras ao longo da direção de visão. O perfil baixo reduz o número de aves, partículas, subdivisões e amostras volumétricas. [Integração](graficos/fase_quatro.py) · [Água](graficos/agua.py) · [Onda compartilhada](graficos/efeitos_cinema.py)
 
-Para explorar, execute `python main.py` e aplique o mapa na galeria. O verificador `python -B verificar_fase4.py` captura oito direções, vistas de detalhe e damas. O FPS publicado é a mediana de três séries de 100 quadros por perfil em 1100 × 800, sem sincronização vertical. [Marés](validacao/mares_fase4/desempenho.json) · [Lanternas](validacao/lanternas_fase4/desempenho.json) · [Ventos](validacao/ventos_fase4/desempenho.json) · [Órbitas](validacao/orbitas_fase4/desempenho.json)
+Para explorar, execute `python main.py` e aplique o mapa na galeria. O verificador `python -B -m verificadores.verificar_fase4` captura oito direções, vistas de detalhe e damas. O FPS publicado é a mediana de três séries de 100 quadros por perfil em 1100 × 800, sem sincronização vertical. [Marés](validacao/mares_fase4/desempenho.json) · [Lanternas](validacao/lanternas_fase4/desempenho.json) · [Ventos](validacao/ventos_fase4/desempenho.json) · [Órbitas](validacao/orbitas_fase4/desempenho.json)
 
 
 ## Fase 3 — Faroeste
@@ -43,7 +43,7 @@ Para explorar, execute `python main.py` e aplique o mapa na galeria. O verificad
 
 **Técnicas e reprodução.** As transformações das Aulas 14–20 posicionam fachadas, veículos e cargas. Os modelos de revolução das Aulas 22–23 formam rodas, barris e suportes. A Aula 25 fundamenta as partículas de poeira e areia, e a Aula 27, a água ondulada. As extensões incluem lotes de instâncias, descarte das estruturas fora do campo visual, animação da fauna na GPU e amostragem de volumes para fogo e fumaça. [Integração](graficos/mapas_aridos.py) · [Estruturas](graficos/estruturas.py) · [Efeitos](graficos/efeitos_ambientais/render.py)
 
-Execute `python main.py` e selecione o mapa na galeria. Para recriar as capturas e medir três séries de 100 quadros por perfil na sua máquina, execute `python -B verificar_aridos.py`. O perfil baixo reduz partículas, subdivisões da água e amostras de fogo e fumaça. Baixa, normal e alta usam, respectivamente, 46, 62 e 92 m de alcance, além dos ajustes de sombra e pós-processamento do jogo. [FPS do Faroeste](validacao/faroeste_fase3/desempenho.json) · [FPS do Deserto](validacao/deserto_fase3/desempenho.json)
+Execute `python main.py` e selecione o mapa na galeria. Para recriar as capturas e medir três séries de 100 quadros por perfil na sua máquina, execute `python -B -m verificadores.verificar_aridos`. O perfil baixo reduz partículas, subdivisões da água e amostras de fogo e fumaça. Baixa, normal e alta usam, respectivamente, 46, 62 e 92 m de alcance, além dos ajustes de sombra e pós-processamento do jogo. [FPS do Faroeste](validacao/faroeste_fase3/desempenho.json) · [FPS do Deserto](validacao/deserto_fase3/desempenho.json)
 
 O renderizador reutiliza a seleção de estruturas e plantas enquanto a câmera permanece na mesma vista. Quando toda a caravana sai de quadro, suspende o envio de camelos, alforjes e sombras à GPU. Na vista restaurada de xadrez em 1100 × 800 na Intel UHD Graphics, as medianas foram 140,9 / 140,7 / 131,2 FPS no Faroeste e 122,6 / 113,1 / 106,4 FPS no Deserto (baixa / normal / alta). No perfil normal, o Deserto ficou 6,9 FPS abaixo da referência de 120.
 
@@ -57,7 +57,7 @@ O renderizador reutiliza a seleção de estruturas e plantas enquanto a câmera 
 
 As transformações e os shaders das Aulas 15–20 posicionam os animais nos galhos. A modelagem paramétrica e as deformações das Aulas 22–24 dão forma às árvores e animam as folhas. As ondas da Aula 27 movimentam o rio. Como extensões, a GPU desenha várias plantas com a mesma malha, descarta grupos fora da vista e amostra o interior dos volumes para compor névoa e raios. [Integração da floresta](graficos/floresta.py) · [Árvores e visibilidade](graficos/bosque.py) · [Água e volumes](graficos/efeitos_ambientais/efeito.frag)
 
-O perfil baixo desenha dez vaga-lumes por grupo e usa 22 amostras por volume. Normal e alto usam vinte insetos e 46 amostras. A distância de renderização passa de 46 para 62 e 92 m. Os perfis também ajustam sombras, atmosfera e pós-processamento. Para testar no jogo, execute `python main.py`, aplique **Floresta · Jungle** na galeria, gire a câmera e alterne a chuva. Para reproduzir as capturas e medir sua máquina, execute `python -B verificar_floresta.py`.
+O perfil baixo desenha dez vaga-lumes por grupo e usa 22 amostras por volume. Normal e alto usam vinte insetos e 46 amostras. A distância de renderização passa de 46 para 62 e 92 m. Os perfis também ajustam sombras, atmosfera e pós-processamento. Para testar no jogo, execute `python main.py`, aplique **Floresta · Jungle** na galeria, gire a câmera e alterne a chuva. Para reproduzir as capturas e medir sua máquina, execute `python -B -m verificadores.verificar_floresta`.
 
 ## Fase 3 — Praça
 
@@ -65,13 +65,13 @@ O perfil baixo desenha dez vaga-lumes por grupo e usa 22 amostras por volume. No
 - [x] Os pombos circulam o pátio e os pedestres caminham nos passeios externos. As fontes usam o jato baixo da biblioteca de efeitos durante a partida. [Pombos e pedestres](validacao/praca_fase3/dia.jpg) · [Passeio](validacao/praca_fase3/passeio.jpg) · [Fonte](validacao/praca_fase3/fonte.jpg)
 - [x] O ciclo completo dura quatro minutos. O céu acompanha a direção da câmera, as nuvens se deslocam e os postes acendem gradualmente ao entardecer. [Céu diurno](validacao/praca_fase3/nuvens.jpg) · [Entardecer](validacao/praca_fase3/entardecer.jpg) · [Noite](validacao/praca_fase3/noite.jpg) · [Lua e estrelas](validacao/praca_fase3/luar.jpg) · [Chuva](validacao/praca_fase3/chuva.jpg)
 
-Para reproduzir as capturas e a medição, execute `python -B verificar_praca.py` na raiz do projeto. Para explorar a cena, abra `python main.py` e selecione Praça na galeria.
+Para reproduzir as capturas e a medição, execute `python -B -m verificadores.verificar_praca` na raiz do projeto. Para explorar a cena, abra `python main.py` e selecione Praça na galeria.
 
 ## Como testar
 
-Execute `python galeria_vegetacao.py` na raiz. As setas trocam de modelo, **S** troca a seed, **Espaço** pausa e retoma e **V** alterna entre calmaria, vento normal e vento forte. Arraste para girar e use a roda para aproximar. É possível ver a face inferior. O título identifica o modelo, a seed e o número de triângulos.
+Execute `python -m galerias.galeria_vegetacao` na raiz. As setas trocam de modelo, **S** troca a seed, **Espaço** pausa e retoma e **V** alterna entre calmaria, vento normal e vento forte. Arraste para girar e use a roda para aproximar. É possível ver a face inferior. O título identifica o modelo, a seed e o número de triângulos.
 
-Execute `python main.py` para jogar. Selecione Praça, Floresta, Deserto ou Jardim dos Ventos na galeria de mapas, aplique o mapa e alterne Chuva. Execute `python -B verificar_vegetacao.py` para recriar as pranchas e medir os oito mapas. As opções `--galeria` e `--mapas` repetem apenas uma parte. `python -B test_vegetacao.py` verifica altura e inserção dos pecíolos.
+Execute `python main.py` para jogar. Selecione Praça, Floresta, Deserto ou Jardim dos Ventos na galeria de mapas, aplique o mapa e alterne Chuva. Execute `python -B -m verificadores.verificar_vegetacao` para recriar as pranchas e medir os oito mapas. As opções `--galeria` e `--mapas` repetem apenas uma parte. `python -B -m testes.test_vegetacao` verifica altura e inserção dos pecíolos.
 
 ## Causa do defeito nas folhas
 
@@ -143,7 +143,7 @@ Intel UHD Graphics, 1100 × 800, qualidade Normal, partida inicial, sem chuva e 
 | Deserto | 113,3 |
 | Faroeste | 105,1 |
 
-Os três perfis usam distâncias de projeção de 46 / 62 / 92 m. Aumentam a densidade de chuva e partículas, a definição de sombras, reflexos da água, atmosfera e pós-processamento de fotografia e cinemáticas. A posição e a escala da vegetação são comuns aos três. Os parâmetros completos estão em [configuracao.py](configuracao.py).
+Os três perfis usam distâncias de projeção de 46 / 62 / 92 m. Aumentam a densidade de chuva e partículas, a definição de sombras, reflexos da água, atmosfera e pós-processamento de fotografia e cinemáticas. A posição e a escala da vegetação são comuns aos três. Os parâmetros completos estão em [jogo/configuracao.py](jogo/configuracao.py).
 
 
 [Visão geral dos 21 modelos](validacao/vegetacao/previa.jpg) · [Medição bruta](validacao/vegetacao/desempenho.json)
@@ -152,7 +152,7 @@ Os três perfis usam distâncias de projeção de 46 / 62 / 92 m. Aumentam a den
 
 [Prancha geral dos 21 modelos](validacao/ceu/previa.jpg) · [Contagem e FPS por modelo](validacao/ceu/catalogo.json) · [FPS dos oito mapas](validacao/ceu/desempenho.json)
 
-**Galeria.** Na raiz, execute `python galeria_ceu.py`. As setas selecionam o modelo, **S** troca a seed, **Espaço** pausa ou retoma, **L** alterna entre os níveis próximo e distante. Arraste para orbitar, use a roda para aproximar e **Esc** para sair. As cenas dos mapas continuam usando os céus anteriores à integração.
+**Galeria.** Na raiz, execute `python -m galerias.galeria_ceu`. As setas selecionam o modelo, **S** troca a seed, **Espaço** pausa ou retoma, **L** alterna entre os níveis próximo e distante. Arraste para orbitar, use a roda para aproximar e **Esc** para sair. As cenas dos mapas continuam usando os céus anteriores à integração.
 
 **Instanciação e escala.** Com o contexto OpenGL 3.3 ativo, crie `ceu = Ceu()` de [graficos/celeste/render.py](graficos/celeste/render.py). Chame `ceu.selecionar(tipo, seed=1, lod=False)` com o identificador abaixo. `ceu.instancias(matrizes)` recebe matrizes 4 × 4 de posição, orientação e escala de um lote do mesmo modelo e seed. A identidade é a instância inicial. Desenhe com `ceu.desenhar(projecao, vista, tempo_em_segundos)` em uma passagem de céu e finalize com `ceu.liberar()` antes de fechar o contexto. O material estelar usa quadriláteros voltados para a câmera. Os outros materiais usam um domínio local de −1 a +1 por eixo. A matriz define o tamanho aparente no céu. A altura de referência da mesa segue em 0,80 m.
 
@@ -192,7 +192,7 @@ Os três perfis usam distâncias de projeção de 46 / 62 / 92 m. Aumentam a den
 
 ### Validação e FPS
 
-Execute `python -B verificar_ceu.py` para reproduzir a entrega. `--somente galeria` recria as 21 pranchas e mede os modelos nos dois níveis. `--somente mapas` mede as partidas. Cada prancha reúne três capturas de 480 × 480 diretamente do framebuffer. O verificador também renderiza uma segunda seed e testa se a imagem muda.
+Execute `python -B -m verificadores.verificar_ceu` para reproduzir a entrega. `--somente galeria` recria as 21 pranchas e mede os modelos nos dois níveis. `--somente mapas` mede as partidas. Cada prancha reúne três capturas de 480 × 480 diretamente do framebuffer. O verificador também renderiza uma segunda seed e testa se a imagem muda.
 
 Medição na Intel(R) UHD Graphics, sem sincronização vertical, a 1100 × 800. Na galeria, cada número é a média de 60 quadros de um modelo isolado, após aquecimento. Nos mapas, são 100 quadros por partida inicial em qualidade Normal, incluindo atualização e desenho. Os FPS da partida medem o cenário existente. A galeria e a partida têm cargas diferentes.
 
@@ -214,7 +214,7 @@ Medição na Intel(R) UHD Graphics, sem sincronização vertical, a 1100 × 800.
 
 [Prancha geral](validacao/estruturas/previa.jpg) · [Medição da galeria](validacao/estruturas/catalogo.json) · [Medição dos mapas](validacao/estruturas/desempenho.json)
 
-Execute `python galeria_estruturas.py`. As setas trocam o modelo, S troca a seed, L alterna o detalhe e Espaço pausa a animação. Arraste para orbitar e use a roda para aproximar. Execute `python -B verificar_estruturas.py` para regenerar as pranchas e medir a galeria.
+Execute `python -m galerias.galeria_estruturas`. As setas trocam o modelo, S troca a seed, L alterna o detalhe e Espaço pausa a animação. Arraste para orbitar e use a roda para aproximar. Execute `python -B -m verificadores.verificar_estruturas` para regenerar as pranchas e medir a galeria.
 
 Em [estruturas.py](graficos/estruturas.py), `construir(nome, seed=1, lod=False)` devolve a malha fixa, a malha móvel, seu pivô local e o eixo de rotação. Use `gpu.malha` ou `gpu.lote` com as matrizes das instâncias. Na peça móvel, componha a matriz da instância com a translação ao pivô e a rotação. As alturas de autoria estão em metros em `ALTURAS_M`. Na integração futura com a cena legada, aplique a conversão de metros da Fase 1. A seed varia proporções horizontais e tons dos componentes. Nas ilhas também varia o relevo. O detalhe distante reduz as subdivisões de superfícies curvas.
 
@@ -264,7 +264,7 @@ Em [estruturas.py](graficos/estruturas.py), `construir(nome, seed=1, lod=False)`
 
 **Revisão visual.** As pranchas iniciais revelaram degraus no contorno dos cascos e pouca distinção entre as fachadas comerciais. Os barcos receberam seções contínuas, amuradas e velas curvas. As fachadas receberam letreiros, janelas traseiras, varanda, relógio de estação ou portas de oficina. A locomotiva ganhou bielas e grade dianteira. A esfinge recebeu faixas no toucado e dedos nas patas.
 
-**Técnicas.** Transformações e hierarquias das Aulas 14 e 20, revolução e modelagem composta das Aulas 22–23 e iluminação da Aula 26. As extensões incluem extrusão por seções nos cascos, geometria de letreiros gerada a partir de uma máscara de texto e instâncias com variação determinística. A [galeria](galeria_estruturas.py) mostra o pivô em funcionamento e usa mistura aditiva no feixe do farol.
+**Técnicas.** Transformações e hierarquias das Aulas 14 e 20, revolução e modelagem composta das Aulas 22–23 e iluminação da Aula 26. As extensões incluem extrusão por seções nos cascos, geometria de letreiros gerada a partir de uma máscara de texto e instâncias com variação determinística. A [galeria](galerias/galeria_estruturas.py) mostra o pivô em funcionamento e usa mistura aditiva no feixe do farol.
 
 **Desempenho.** Intel UHD Graphics, 1100 × 800, sem sincronização vertical. A galeria mede 30 quadros por modelo próximo. As partidas medem 100 quadros por mapa em qualidade Normal. Os controles dos perfis estão na seção de qualidade da Fase 2A.
 
@@ -285,7 +285,7 @@ Em [estruturas.py](graficos/estruturas.py), `construir(nome, seed=1, lod=False)`
 
 [Prancha geral](validacao/fauna/previa.jpg) · [Medição da galeria](validacao/fauna/catalogo.json) · [Medição dos mapas](validacao/fauna/desempenho.json)
 
-Execute `python galeria_fauna.py`. As setas selecionam o animal, **S** muda a seed, **A** alterna atividade e repouso, **Espaço** congela ou retoma o tempo e **L** troca o nível de detalhe. Arraste para orbitar e use a roda para aproximar. Execute `python -B verificar_fauna.py` para reproduzir as capturas, testar a animação e medir os oito mapas.
+Execute `python -m galerias.galeria_fauna`. As setas selecionam o animal, **S** muda a seed, **A** alterna atividade e repouso, **Espaço** congela ou retoma o tempo e **L** troca o nível de detalhe. Arraste para orbitar e use a roda para aproximar. Execute `python -B -m verificadores.verificar_fauna` para reproduzir as capturas, testar a animação e medir os oito mapas.
 
 **Instanciação e escala.** Em [fauna.py](graficos/fauna.py), `construir(nome, seed=1, lod=False)` retorna a malha de repouso, o modo de animação, o fator em metros por unidade local e as matrizes do grupo. Use `gpu.lote(animal.malha, animal.matrizes)` e o método `GPUFauna.exibir` de [rig_fauna.py](graficos/rig_fauna.py). Na galeria, o enquadramento automático permite examinar desde o vaga-lume até a jubarte. Para posicionamento métrico futuro, multiplique o conjunto inteiro por `animal.metros`, incluindo a separação dos indivíduos. A seed varia proporções e pigmentação, além do espaçamento, rumo e tamanho dentro dos bandos. As contagens abaixo são por indivíduo.
 
@@ -335,7 +335,7 @@ Execute `python galeria_fauna.py`. As setas selecionam o animal, **S** muda a se
 
 [Prancha geral](validacao/efeitos/previa.jpg) · [Catálogo e FPS da galeria](validacao/efeitos/catalogo.json) · [FPS dos mapas](validacao/efeitos/desempenho.json)
 
-Execute `python galeria_efeitos.py`. As setas percorrem os 27 efeitos, S varia a seed, L alterna detalhe próximo e distante e Espaço congela ou retoma o tempo. Arraste para orbitar e use a roda para aproximar. As três vistas de cada prancha usam a mesma seed em instantes diferentes.
+Execute `python -m galerias.galeria_efeitos`. As setas percorrem os 27 efeitos, S varia a seed, L alterna detalhe próximo e distante e Espaço congela ou retoma o tempo. Arraste para orbitar e use a roda para aproximar. As três vistas de cada prancha usam a mesma seed em instantes diferentes.
 
 **Instanciar.** Com um contexto OpenGL 3.3 ativo, crie `gpu = GPUEfeitos()` de [render.py](graficos/efeitos_ambientais/render.py). Use `gpu.selecionar(tipo, seed=1, lod=False)`, depois `gpu.exibir(projecao, vista, tempo_em_segundos, matriz)`. A matriz posiciona, orienta e dimensiona o emissor. Reutilize o mesmo recurso para as cópias, desenhando volumes transparentes distantes antes dos próximos. Libere com `gpu.liberar()` antes de fechar o contexto. [O catálogo de autoria](graficos/efeitos_ambientais/__init__.py) define metros por unidade local. Em cada eixo o domínio de referência vai de −1 a +1. São escalas visuais configuráveis, inclusive para a miniatura da supernova. Na futura integração aplica-se também a conversão do mundo legado.
 
@@ -377,7 +377,7 @@ Execute `python galeria_efeitos.py`. As setas percorrem os 27 efeitos, S varia a
 
 **Extensões.** O material aquático aproxima o reflexo do céu e varia a reflexão com o ângulo de observação por Fresnel. O rio e o lago desenham também o leito sob a água transparente. A espuma depende da crista, da margem e do ruído. A biblioteca reutiliza o ruído periódico da Fase 2B para integrar densidade e luz ao longo dos raios da câmera. A composição usa alfa pré-multiplicado. Partículas compartilham geometria e calculam sua trajetória pelo índice de instância e pelo relógio; o número de partículas é fixo por lote. O LOD reduz a grade aquática de 76 para 32 subdivisões por lado, as amostras volumétricas de 46 para 22 e aproximadamente à metade as partículas.
 
-**Validação.** `python -B verificar_efeitos.py` recria as 81 vistas e as medições. Use `--somente galeria` ou `--somente mapas` para repetir uma parte. O verificador compara o framebuffer com tempo fixo, com o relógio avançado e com outra seed, e renderiza os dois níveis de detalhe. O teste de escala métrica, câmera livre e três perfis da Fase 1 também passou.
+**Validação.** `python -B -m verificadores.verificar_efeitos` recria as 81 vistas e as medições. Use `--somente galeria` ou `--somente mapas` para repetir uma parte. O verificador compara o framebuffer com tempo fixo, com o relógio avançado e com outra seed, e renderiza os dois níveis de detalhe. O teste de escala métrica, câmera livre e três perfis da Fase 1 também passou.
 
 **Partidas.** Média de 100 quadros por mapa em qualidade Normal, 1100 × 800, Intel UHD Graphics. A medição inclui atualização e desenho das partidas existentes. Os 27 efeitos ficam na biblioteca de desenvolvimento. Os ajustes de qualidade por perfil estão descritos na Fase 2A.
 
@@ -397,9 +397,18 @@ Execute `python galeria_efeitos.py`. As setas percorrem os 27 efeitos, S varia a
 ## Fase 5 — Introdução cinematográfica
 
 - [x] Abertura de 44 segundos pelos oito mapas, com narrativa e retorno ao tabuleiro da praça.
-- [x] Pulo, repetição e preferências validados com test_cinematica.py.
+- [x] Pulo, repetição e preferências validados com testes/test_cinematica.py.
 - [x] Prévia visual registrada em validacao/intro-fase5.jpg.
 
 - [x] Integração dos efeitos nos mapas confirmada pelo usuário.
 - Registros históricos da Fase 2 indicavam que a integração das estruturas e da fauna aguardava as fases correspondentes.
 - Finalizações cinematográficas e meta de FPS retiradas do escopo.
+
+## Aplicações das aulas 05, 06, 07, 13 e 21
+
+| Etapa | Implementação | Como conferir |
+|---|---|---|
+| 1. Trajetória discreta | A nave alienígena da galeria percorre uma reta de Bresenham no plano XZ do Observatório. O erro inteiro seleciona as células e a interpolação liga seus centros. | Acompanhar a nave no Observatório, inclusive na volta. |
+| 2. Aparência | O editor da galeria converte RGB, CMYK e HSV, com prévia da tonalidade por coleção e controle alfa do halo. | Abrir Galeria → Personalizar cor, editar canais, concluir e selecionar uma peça. |
+| 3. Transformações afins | As fitas do Salão aparecem aos pares por reflexão local em X. A placa do Faroeste aplica cisalhamento horizontal proporcional à altura. | Observar as fitas opostas e a base fixa da placa ao vento. |
+| 4. Curva paramétrica | Um bote existente do Salão percorre uma elipse; a tangente orienta o casco e as lanternas acompanham o bote. | Comparar a mudança de rumo nos extremos da elipse. |

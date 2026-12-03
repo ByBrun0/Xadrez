@@ -3,12 +3,13 @@ from functools import lru_cache
 
 from PIL import Image, ImageDraw, ImageOps
 
-from desafios import DESAFIOS, catalogo
+from jogo.desafios import DESAFIOS, catalogo
+from . import roda_cor
 from .colecoes import COLECOES
 from .tabuleiro import ACABAMENTOS
 from .estilo_ui import BORDA, FUNDO, INATIVO, OURO, SUPERFICIE, SUAVE, TEXTO
 from .estilo_ui import controle, fonte, fundo, linhas, tecla
-from .mapas import MAPAS, MAPAS_COM_DEMO, MAPAS_POR_PAGINA
+from .mapas import CLIMA, MAPAS, MAPAS_COM_DEMO, MAPAS_POR_PAGINA
 
 
 @lru_cache(maxsize=2)
@@ -87,6 +88,7 @@ class Telas:
         self.botoes = []
         self.previas = {}
         self.previas_pecas = {}
+        self.retratos={}
         self.previas_tabuleiros = {}
         self.posicao = "centro"
 
@@ -115,30 +117,63 @@ class Telas:
         cinema = interface.cinema
         trecho = (cinema.texto,cinema.ato) if cinema else None
         estado = (tentativa.desafio, tentativa.estado, tentativa.dica_visivel) if tentativa else None
-        chave = (modo, interface.mapa, interface.qualidade, oponente, dificuldade, chuva,
+        tour=interface.tour
+        estado_tour=(tour.indice,tour.etapa,tour.luz,tour.velocidade) if tour else None
+        chave = (estado_tour,modo, interface.mapa, interface.qualidade, oponente, dificuldade, chuva,
                  catalogo, bool(salvo), aviso_salvo, nova_escolha, album,
                  sobre, interface.mapa_galeria, interface.colecao, interface.comparacao,
                  interface.pagina_galeria, interface.acabamento, trecho,
                  tuple(interface.preferencias_cinema.items()),
+                 interface.editor_cor.hsv, interface.editor_cor.modo, interface.editor_cor.valores, interface.editor_cor.alfa,
                  interface.catalogo_damas, estado,
                  partida.resultado, len(partida.historico), interface.sessao.lado)
         if chave == self.chave:
             return None
         self.chave = chave
         self.botoes = []
-        altura = {"galeria":548, "demo":75, "fim_desafio":170, "cinema":115,
-                  "ajustes_cinema":303}.get(
+        altura = {"tour":560, "galeria":548, "demo":75, "fim_desafio":170, "cinema":115,
+                  "cores":450, "ajustes_cinema":303}.get(
             sobre, {"menu":575, "abertura":152}.get(modo,360))
         if not sobre and modo=="menu" and not catalogo and (aviso_salvo or nova_escolha):
             altura = 595
-        self.posicao = {"demo":"baixo", "fim_desafio":"alto", "cinema":"baixo"}.get(sobre, "centro")
-        self.imagem = fundo(720, altura)
+        self.posicao = {"tour":"lateral","demo":"baixo", "fim_desafio":"alto", "cinema":"baixo"}.get(sobre, "centro")
+        self.imagem = fundo(340 if tour else 720, altura)
         desenho = ImageDraw.Draw(self.imagem)
         ambiente = interface.mapa_galeria if sobre == "galeria" else interface.mapa_visual
         ornamento = MAPAS[ambiente].ornamento
-        desenho.rectangle((0, 0, 719, self.imagem.height-1), outline=ornamento)
+        desenho.rectangle((0, 0, self.imagem.width-1, self.imagem.height-1), outline=ornamento)
         desenho.rectangle((32, 0, 139, 3), fill=ornamento)
-        if sobre=="cinema":
+        if sobre=="tour":
+            desenho.text((20,24),f"APRESENTAÇÃO    {tour.indice+1} / 13",font=fonte(15,"forte"),fill=ornamento)
+            y=66
+            for linha in linhas(tour.titulo,fonte(29,"titulo"),300):
+                desenho.text((20,y),linha,font=fonte(29,"titulo"),fill=TEXTO)
+                y+=37
+            y+=20
+            for paragrafo in tour.explicacao.splitlines():
+                for linha in linhas(paragrafo,fonte(18),299):
+                    desenho.text((20,y),linha,font=fonte(18),fill=TEXTO)
+                    y+=25
+            if tour.indice==0:
+                desenho.text((20,280),"O giro revela a partida da outra face.",font=fonte(16),fill=OURO)
+            if tour.indice==6:
+                from colorsys import rgb_to_hsv
+                rgb=interface.editor_cor.tons["madeira"]
+                k=1-max(rgb)
+                cmyk=[(1-c-k)/(1-k) if k<1 else 0 for c in rgb]+[k]
+                canais=lambda vals: "/".join(str(round(v*100)) for v in vals)
+                roda_cor.mostrar(self.imagem,desenho,interface.editor_cor,True)
+                desenho.text((20,319),f"RGB {tuple(round(c*255) for c in rgb)}   Alfa {interface.editor_cor.alfa:.0%}",font=fonte(15),fill=OURO)
+                desenho.text((20,344),f"CMYK {canais(cmyk)}    HSV {canais(rgb_to_hsv(*rgb))}",font=fonte(14),fill=OURO)
+            extra={9:"Passo",11:"Voo / pausa"}.get(tour.indice)
+            if tour.indice!=6:
+                self._botao(desenho,"acao",tour.acoes[tour.etapa%len(tour.acoes)],(20,334,320,379),principal=True)
+            if extra and tour.indice!=6:
+                self._botao(desenho,"extra",extra,(20,387,320,426))
+            for codigo,texto,box in (("antes","← Anterior",(20,445,165,487)),("depois","Próximo →",(172,445,320,487)),
+                                     ("repetir","Reiniciar",(20,496,165,538)),("sair","Sair",(172,496,320,538))):
+                self._botao(desenho,codigo,texto,box,tamanho=15)
+        elif sobre=="cinema":
             titulo,legenda = cinema.texto
             desenho.text((22,16),titulo,font=fonte(28,"titulo"),fill=ornamento)
             for i,linha in enumerate(linhas(legenda,fonte(14),498)):
@@ -152,6 +187,23 @@ class Telas:
                 valor = "Ligado" if interface.preferencias_cinema[codigo] else "Desligado"
                 self._botao(desenho,codigo,f"{rotulo} · {valor}",(26,y,693,y+42))
             self._botao(desenho,"fechar_ajustes","Voltar · Esc",(26,243,237,283),principal=True)
+        elif sobre == "cores":
+            editor=interface.editor_cor
+            desenho.text((26,16),"Tonalidade das peças",font=fonte(30,"titulo"),fill=TEXTO)
+            rgb=editor.tons.get(interface.colecao,(1.,1.,1.))
+            previa=self.retratos.get(interface.colecao)
+            if previa is not None:
+                canais=previa.convert("RGB").split()
+                colorida=Image.merge("RGB",tuple(c.point(lambda v:round(v*ganho)) for c,ganho in zip(canais,rgb)))
+                self.imagem.paste(colorida,(432,79),previa.getchannel("A"))
+            roda_cor.mostrar(self.imagem,desenho,editor,False)
+            for i,modo_cor in enumerate(("RGB","CMYK","HSV")):
+                x=26+116*i
+                self._botao(desenho,modo_cor,modo_cor,(x,66,x+106,104),principal=modo_cor==editor.modo)
+            valores="    ".join(f"{canal} {round(v*255) if editor.modo=='RGB' else format(v,'.0%')}" for canal,v in zip(editor.modo,editor.valores))
+            desenho.text((32,333),valores,font=fonte(21,"forte"),fill=TEXTO)
+            self._botao(desenho,"cor_original","Restaurar padrão",(28,386,295,431))
+            self._botao(desenho,"voltar_cores","Concluir",(420,386,680,431),principal=True)
         elif sobre == "galeria":
             self._galeria(desenho, interface)
         elif sobre == "demo":
@@ -198,6 +250,7 @@ class Telas:
         desenho.text((32, 78), "Escolha o ambiente e o jogo", font=fonte(16), fill=SUAVE)
         self._botao(desenho,"galeria","Galeria de mapas e peças",(430,72,688,105),
                     principal=True, tamanho=15)
+        self._botao(desenho,"apresentar_trabalho","Apresentar o trabalho",(430,22,688,63),principal=True,tamanho=16)
         mapa = interface.mapa
         desenho.rounded_rectangle((32,114,688,300), 8, fill=SUPERFICIE, outline=MAPAS[mapa].ornamento)
         previa = self.previas.get(mapa) or ilustracao(mapa)
@@ -210,7 +263,7 @@ class Telas:
         self._opcao(desenho, "dificuldade", "Dificuldade",
                     dificuldade_texto if maquina else "Modo máquina", 198, ativo=maquina)
         self._opcao(desenho, "qualidade", "Qualidade", interface.qualidade.capitalize(), 364)
-        self._opcao(desenho, "chuva", "Tempestade de areia" if interface.mapa=="deserto" else "Chuva", "Ligada" if chuva else "Desligada", 530)
+        self._opcao(desenho, "chuva", CLIMA[interface.mapa], "Ligada" if chuva else "Desligada", 530)
         salvo = getattr(interface, "salvo", None)
         novo = getattr(interface, "nova_escolha", None)
         for codigo, nome, x in (("iniciar_xadrez", "xadrez", 32), ("iniciar_damas", "damas", 366)):
@@ -276,6 +329,7 @@ class Telas:
             self.botoes.append(((x,y,x+210,y+131+extra),f"galeria:{codigo}"))
         desenho.text((32,356), "Coleção de peças", font=fonte(20,"titulo"), fill=TEXTO)
         self._botao(desenho,"acabamento",ACABAMENTOS[interface.acabamento],(354,350,462,380))
+        self._botao(desenho,"editar_cor","Personalizar cor",(476,350,687,380))
         for i in (0,1):
             face = self.previas_tabuleiros.get((interface.acabamento,i))
             if face is not None:
@@ -340,6 +394,9 @@ class Telas:
 
     def retangulo(self, largura, altura):
         largura_imagem, altura_imagem = self.imagem.size
+        if self.posicao=="lateral":
+            inicio=round(largura*.66)
+            return inicio,0,largura-inicio,altura
         fator = max(0, min(1, (largura-48)/largura_imagem, (altura-40)/altura_imagem))
         w, h = largura_imagem*fator, altura_imagem*fator
         y = {"alto":16, "baixo":altura-h-16}.get(self.posicao,(altura-h)/2)

@@ -2,7 +2,7 @@ from math import floor
 
 from PIL import Image, ImageDraw, ImageFont
 
-from configuracao import PLANO, CENTRO_TABULEIRO, BRONZE
+from jogo.configuracao import PLANO, CENTRO_TABULEIRO, BRONZE
 from .malhas import Malha, caixa, chanfrada, translacao, rotacao
 
 

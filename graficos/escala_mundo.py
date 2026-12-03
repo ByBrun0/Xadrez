@@ -1,5 +1,5 @@
 """Medidas em metros para autoria, convertidas na fronteira com a cena legada."""
-from configuracao import TOPO_MESA
+from jogo.configuracao import TOPO_MESA
 
 
 ALTURA_MESA_M = .80
@@ -15,7 +15,11 @@ def matrizes_em_metros(projecao,vista):
     """Converte escala e translação preservando a projeção do tabuleiro."""
     projecao_m = projecao.copy()
     vista_m = vista.copy()
-    projecao_m[:3,3] *= METROS_POR_UNIDADE
+    if projecao[3,3] == 1:
+        # Na ortográfica, w é constante. Converta as coordenadas dos vértices.
+        projecao_m[:,:3] *= UNIDADES_POR_METRO
+    else:
+        projecao_m[:3,3] *= METROS_POR_UNIDADE
     vista_m[:3,3] *= METROS_POR_UNIDADE
     return projecao_m,vista_m
 
